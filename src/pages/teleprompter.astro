@@ -150,17 +150,29 @@ const description = 'Free online teleprompter with built-in script editor, smoot
 		</div>
 	</div>
 
-	<script>
+	<script type="module">
 		import { TelePrompter } from '../scripts/teleprompter';
 
-		// Initialize teleprompter when DOM is ready
-		if (document.readyState === 'loading') {
-			document.addEventListener('DOMContentLoaded', () => {
+		// Initialize teleprompter immediately
+		const initTelePrompter = () => {
+			try {
 				new TelePrompter();
-			});
+				console.log('✅ TelePrompter initialized successfully');
+			} catch (error) {
+				console.error('❌ Error initializing TelePrompter:', error);
+			}
+		};
+
+		// Initialize when DOM is ready
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', initTelePrompter);
 		} else {
-			new TelePrompter();
+			// DOM already loaded, initialize immediately
+			setTimeout(initTelePrompter, 0);
 		}
+
+		// Fallback: also try after a short delay
+		setTimeout(initTelePrompter, 100);
 	</script>
 
 	<style is:global>
