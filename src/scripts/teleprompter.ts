@@ -56,6 +56,8 @@ export class TelePrompter {
 	private durationEl: HTMLElement | null = null;
 	private durationMobileEl: HTMLElement | null = null;
 	private speedDisplayEl: HTMLElement | null = null;
+	private speedValueEl: HTMLElement | null = null;
+	private fontValueEl: HTMLElement | null = null;
 
 	private settings: Settings = { ...defaultSettings };
 	private isPlaying = false;
@@ -65,8 +67,8 @@ export class TelePrompter {
 	private countdown = 0;
 
 	constructor() {
-		this.loadSettings();
 		this.cacheElements();
+		this.loadSettings();
 		this.setupEventListeners();
 		this.applyTheme();
 		this.loadScript();
@@ -99,6 +101,8 @@ export class TelePrompter {
 		this.durationEl = document.querySelector('#duration');
 		this.durationMobileEl = document.querySelector('#duration-mobile');
 		this.speedDisplayEl = document.querySelector('#speed-display');
+		this.speedValueEl = document.querySelector('#speed-value');
+		this.fontValueEl = document.querySelector('#font-value');
 	}
 
 	private setupEventListeners() {
@@ -156,6 +160,7 @@ export class TelePrompter {
 		if (this.speedSlider) this.speedSlider.value = String(value);
 		if (this.speedSliderMobile) this.speedSliderMobile.value = String(value);
 		// Update speed display
+		if (this.speedValueEl) this.speedValueEl.textContent = `${value} px/s`;
 		if (this.speedSlider?.nextElementSibling) {
 			(this.speedSlider.nextElementSibling as HTMLElement).textContent = `${value} px/s`;
 		}
@@ -171,6 +176,7 @@ export class TelePrompter {
 		if (this.textContent) {
 			this.textContent.style.fontSize = `${value}px`;
 		}
+		if (this.fontValueEl) this.fontValueEl.textContent = `${value}px`;
 		if (this.fontSizeSlider?.nextElementSibling) {
 			(this.fontSizeSlider.nextElementSibling as HTMLElement).textContent = `${value}px`;
 		}
@@ -366,7 +372,10 @@ export class TelePrompter {
 		if (this.speedSlider) this.speedSlider.value = String(this.settings.speed);
 		if (this.speedSliderMobile) this.speedSliderMobile.value = String(this.settings.speed);
 		if (this.speedDisplayEl) this.speedDisplayEl.textContent = `${this.settings.speed} px/s`;
+		if (this.speedValueEl) this.speedValueEl.textContent = `${this.settings.speed} px/s`;
 		if (this.fontSizeSlider) this.fontSizeSlider.value = String(this.settings.fontSize);
+		if (this.fontValueEl) this.fontValueEl.textContent = `${this.settings.fontSize}px`;
+		if (this.textContent) this.textContent.style.fontSize = `${this.settings.fontSize}px`;
 		if (this.wordsPerLineSlider) this.wordsPerLineSlider.value = String(this.settings.wordsPerLine || 10);
 		if (this.wordsPerLineSliderMobile) this.wordsPerLineSliderMobile.value = String(this.settings.wordsPerLine || 10);
 		if (this.wordsDisplayEl) this.wordsDisplayEl.textContent = String(this.settings.wordsPerLine || 10);

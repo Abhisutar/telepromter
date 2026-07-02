@@ -2,7 +2,7 @@
 @import "@fontsource-variable/geist-mono";
 @import "tailwindcss";
 
-@theme {
+:root {
 	--color-primary: #171717;
 	--color-on-primary: #ffffff;
 	--color-ink: #171717;
@@ -59,9 +59,11 @@
 }
 
 html {
-	@apply scroll-smooth;
+	scroll-behavior: smooth;
 }
 
 body {
-	@apply bg-canvas-soft text-ink font-sans;
+	background-color: var(--color-canvas-soft);
+	color: var(--color-ink);
+	font-family: var(--font-sans);
 }

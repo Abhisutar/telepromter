@@ -4,14 +4,12 @@ import Button from '../components/Button.astro';
 ---
 
 <Layout title="404 - Page Not Found | Tele Prompter" description="The page you're looking for doesn't exist.">
-	<section class="bg-canvas py-5xl px-lg pt-5xl min-h-screen flex items-center">
-		<div class="max-w-2xl mx-auto text-center w-full">
-			<h1 class="text-7xl font-bold text-primary mb-lg">404</h1>
-			<h2 class="text-3xl font-semibold text-ink mb-md">Page not found.</h2>
-			<p class="text-lg text-body mb-4xl">
-				We couldn't find the page you're looking for. Check the URL or head back home.
-			</p>
-			<div class="flex gap-md justify-center">
+	<section class="notfound-section">
+		<div class="notfound-content">
+			<h1>404</h1>
+			<h2>Page not found</h2>
+			<p>We couldn't find the page you're looking for. Check the URL or head back home.</p>
+			<div class="notfound-buttons">
 				<Button href="/">Go Home</Button>
 				<Button href="/teleprompter" variant="secondary">Launch Prompter</Button>
 			</div>
@@ -20,7 +18,64 @@ import Button from '../components/Button.astro';
 </Layout>
 
 <style>
-	.max-w-2xl {
-		max-width: 42rem;
+	.notfound-section {
+		min-height: calc(100vh - 64px);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 64px 24px;
+		background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+	}
+
+	.notfound-content {
+		max-width: 560px;
+		text-align: center;
+	}
+
+	.notfound-content h1 {
+		font-size: 6rem;
+		font-weight: 800;
+		line-height: 1;
+		margin: 0 0 16px 0;
+		background: linear-gradient(135deg, #0070f3 0%, #0761d1 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+
+	.notfound-content h2 {
+		font-size: 1.75rem;
+		font-weight: 700;
+		color: #171717;
+		margin: 0 0 12px 0;
+	}
+
+	.notfound-content p {
+		font-size: 1.05rem;
+		color: #4d4d4d;
+		line-height: 1.6;
+		margin: 0 0 40px 0;
+	}
+
+	.notfound-buttons {
+		display: flex;
+		gap: 16px;
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+
+	@media (max-width: 768px) {
+		.notfound-content h1 {
+			font-size: 4rem;
+		}
+
+		.notfound-buttons {
+			flex-direction: column;
+		}
+
+		.notfound-buttons :global(a),
+		.notfound-buttons :global(button) {
+			width: 100%;
+		}
 	}
 </style>

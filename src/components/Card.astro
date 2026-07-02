@@ -4,7 +4,7 @@ interface Props {
 }
 
 const { class: className } = Astro.props;
-const classes = ['bg-canvas rounded-md p-lg border border-hairline', className]
+const classes = ['card-component', className]
 	.filter(Boolean)
 	.join(' ');
 ---
@@ -12,3 +12,33 @@ const classes = ['bg-canvas rounded-md p-lg border border-hairline', className]
 <div class={classes}>
 	<slot />
 </div>
+
+<style is:global>
+	.card-component {
+		background: #ffffff;
+		border-radius: 12px;
+		padding: 32px 24px;
+		border: 1px solid #ebebeb;
+		transition: all 0.3s ease;
+	}
+
+	.card-component:hover {
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+		transform: translateY(-4px);
+		border-color: #d3e5ff;
+	}
+
+	.card-component h3 {
+		font-size: 1.25rem;
+		font-weight: 600;
+		color: #171717;
+		margin: 16px 0 12px 0;
+	}
+
+	.card-component p {
+		color: #4d4d4d;
+		font-size: 0.95rem;
+		line-height: 1.6;
+		margin: 0;
+	}
+</style>

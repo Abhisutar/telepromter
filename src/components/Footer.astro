@@ -1,56 +1,118 @@
 ---
 ---
 
-<footer class="bg-canvas text-body py-4xl px-lg border-t border-hairline">
-	<div class="max-w-7xl mx-auto grid grid-cols-4 gap-xl mb-4xl">
-		<div>
-			<h3 class="font-semibold text-ink mb-lg">Product</h3>
-			<ul class="space-y-sm">
-				<li><a href="/teleprompter" class="text-body hover:text-ink transition-colors text-sm">Teleprompter</a></li>
-				<li><a href="/features" class="text-body hover:text-ink transition-colors text-sm">Features</a></li>
-				<li><a href="/pricing" class="text-body hover:text-ink transition-colors text-sm">Pricing</a></li>
-			</ul>
+<footer class="site-footer">
+	<div class="footer-container">
+		<div class="footer-grid">
+			<div class="footer-col">
+				<h3>Product</h3>
+				<ul>
+					<li><a href="/teleprompter">Teleprompter</a></li>
+					<li><a href="/features">Features</a></li>
+					<li><a href="/pricing">Pricing</a></li>
+				</ul>
+			</div>
+			<div class="footer-col">
+				<h3>Compare</h3>
+				<ul>
+					<li><a href="/vs/cueprompter">vs CuePrompter</a></li>
+				</ul>
+			</div>
+			<div class="footer-col">
+				<h3>Resources</h3>
+				<ul>
+					<li><a href="#">Docs</a></li>
+					<li><a href="#">FAQ</a></li>
+				</ul>
+			</div>
+			<div class="footer-col">
+				<h3>Legal</h3>
+				<ul>
+					<li><a href="#">Privacy</a></li>
+					<li><a href="#">Terms</a></li>
+				</ul>
+			</div>
 		</div>
-		<div>
-			<h3 class="font-semibold text-ink mb-lg">Compare</h3>
-			<ul class="space-y-sm">
-				<li><a href="/vs/cueprompter" class="text-body hover:text-ink transition-colors text-sm">vs CuePrompter</a></li>
-			</ul>
+		<div class="footer-bottom">
+			<p>&copy; 2026 Tele Prompter. All rights reserved.</p>
 		</div>
-		<div>
-			<h3 class="font-semibold text-ink mb-lg">Resources</h3>
-			<ul class="space-y-sm">
-				<li><a href="#" class="text-body hover:text-ink transition-colors text-sm">Docs</a></li>
-				<li><a href="#" class="text-body hover:text-ink transition-colors text-sm">FAQ</a></li>
-			</ul>
-		</div>
-		<div>
-			<h3 class="font-semibold text-ink mb-lg">Legal</h3>
-			<ul class="space-y-sm">
-				<li><a href="#" class="text-body hover:text-ink transition-colors text-sm">Privacy</a></li>
-				<li><a href="#" class="text-body hover:text-ink transition-colors text-sm">Terms</a></li>
-			</ul>
-		</div>
-	</div>
-	<div class="max-w-7xl mx-auto border-t border-hairline pt-4xl text-center text-sm text-mute">
-		<p>&copy; 2026 Tele Prompter. All rights reserved.</p>
 	</div>
 </footer>
 
-<style>
-	.max-w-7xl {
-		max-width: 1400px;
+<style is:global>
+	.site-footer {
+		background: #ffffff;
+		border-top: 1px solid #ebebeb;
+		padding: 64px 24px 32px;
 	}
 
-	ul {
+	.footer-container {
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.footer-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 32px;
+		margin-bottom: 48px;
+	}
+
+	.footer-col h3 {
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: #171717;
+		margin: 0 0 20px 0;
+	}
+
+	.footer-col ul {
 		list-style: none;
 		margin: 0;
 		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.footer-col a {
+		color: #4d4d4d;
+		text-decoration: none;
+		font-size: 0.9rem;
+		transition: color 0.2s ease;
+	}
+
+	.footer-col a:hover {
+		color: #0070f3;
+	}
+
+	.footer-bottom {
+		border-top: 1px solid #ebebeb;
+		padding-top: 32px;
+		text-align: center;
+	}
+
+	.footer-bottom p {
+		margin: 0;
+		font-size: 0.85rem;
+		color: #888888;
 	}
 
 	@media (max-width: 768px) {
-		.grid-cols-4 {
-			grid-template-columns: 1fr 1fr;
+		.site-footer {
+			padding: 48px 16px 24px;
+		}
+
+		.footer-grid {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 32px 24px;
+			margin-bottom: 32px;
+		}
+	}
+
+	@media (max-width: 420px) {
+		.footer-grid {
+			grid-template-columns: 1fr;
+			gap: 24px;
 		}
 	}
 </style>

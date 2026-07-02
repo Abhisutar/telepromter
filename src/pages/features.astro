@@ -8,195 +8,294 @@ const description = 'Discover the features that make Tele Prompter the best free
 ---
 
 <Layout title={title} description={description}>
-	<section class="bg-canvas py-5xl px-lg pt-5xl">
-		<div class="max-w-4xl mx-auto">
-			<h1 class="text-5xl font-semibold text-ink mb-lg">Features.</h1>
-			<p class="text-xl text-body">Everything a creator needs to deliver perfect takes.</p>
-		</div>
+	<!-- Header -->
+	<section class="features-header">
+		<h1>Features</h1>
+		<p>Everything a creator needs to deliver perfect takes</p>
 	</section>
 
 	<!-- Feature Highlights -->
-	<section class="bg-canvas-soft py-5xl px-lg">
-		<div class="max-w-6xl mx-auto">
-			<div class="space-y-5xl">
-				<!-- Feature 1: Editor -->
-				<div class="grid grid-cols-2 gap-4xl items-center">
-					<div>
-						<h2 class="text-3xl font-semibold text-ink mb-lg">Built-in Script Editor</h2>
-						<p class="text-lg text-body mb-md">
-							Write, paste, and edit your script directly in the prompter. Your script is automatically saved to your device — no account or login required. Pick up where you left off, anytime.
-						</p>
-						<ul class="space-y-md text-body">
-							<li>✓ Autosave to localStorage</li>
-							<li>✓ No signup or account needed</li>
-							<li>✓ Instant persistence across sessions</li>
-						</ul>
-					</div>
-					<div class="bg-canvas rounded-lg p-lg border border-hairline">
-						<div class="bg-canvas-soft rounded h-48 flex items-center justify-center text-mute text-sm">
-							Script preview
-						</div>
-					</div>
-				</div>
+	<section class="features-content">
+		<!-- Feature 1: Editor -->
+		<div class="feature-block">
+			<div class="feature-text">
+				<h2>Built-in Script Editor</h2>
+				<p>
+					Write, paste, and edit your script directly in the prompter. Your script is automatically saved to your device — no account or login required. Pick up where you left off, anytime.
+				</p>
+				<ul class="feature-list">
+					<li>✓ Autosave to localStorage</li>
+					<li>✓ No signup or account needed</li>
+					<li>✓ Instant persistence across sessions</li>
+				</ul>
+			</div>
+			<div class="feature-visual">
+				<div class="placeholder-box">📝</div>
+			</div>
+		</div>
 
-				<!-- Feature 2: Smooth Scrolling -->
-				<div class="grid grid-cols-2 gap-4xl items-center">
-					<div class="bg-canvas rounded-lg p-lg border border-hairline order-2">
-						<div class="bg-canvas-soft rounded h-48 flex items-center justify-center text-mute text-sm">
-							Scrolling demo
-						</div>
-					</div>
-					<div class="order-1">
-						<h2 class="text-3xl font-semibold text-ink mb-lg">Smooth, Precise Scrolling</h2>
-						<p class="text-lg text-body mb-md">
-							No more jittery scrolling. Our RAF-based engine delivers buttery-smooth performance with pixel-perfect speed control. Set your pace, hit play, and deliver.
-						</p>
-						<ul class="space-y-md text-body">
-							<li>✓ Speed control from 10–200 px/sec</li>
-							<li>✓ 3-2-1 countdown timer</li>
-							<li>✓ Pause, resume, and restart anytime</li>
-							<li>✓ Zero lag, responsive controls</li>
-						</ul>
-					</div>
-				</div>
+		<!-- Feature 2: Smooth Scrolling -->
+		<div class="feature-block reverse">
+			<div class="feature-text">
+				<h2>Smooth, Precise Scrolling</h2>
+				<p>
+					No more jittery scrolling. Our RAF-based engine delivers buttery-smooth performance with pixel-perfect speed control. Set your pace, hit play, and deliver.
+				</p>
+				<ul class="feature-list">
+					<li>✓ Speed control from 10–200 px/sec</li>
+					<li>✓ 3-2-1 countdown timer</li>
+					<li>✓ Pause, resume, and restart anytime</li>
+					<li>✓ Zero lag, responsive controls</li>
+				</ul>
+			</div>
+			<div class="feature-visual">
+				<div class="placeholder-box">⚡</div>
+			</div>
+		</div>
 
-				<!-- Feature 3: Mirror Mode -->
-				<div class="grid grid-cols-2 gap-4xl items-center">
-					<div>
-						<h2 class="text-3xl font-semibold text-ink mb-lg">Professional Mirror Mode</h2>
-						<p class="text-lg text-body mb-md">
-							Built for physical teleprompter rigs. Independent horizontal and vertical mirroring — perfect for glass-mounted setups where you need the text reversed for the camera.
-						</p>
-						<ul class="space-y-md text-body">
-							<li>✓ Horizontal flip for glass rigs</li>
-							<li>✓ Vertical flip support</li>
-							<li>✓ Toggle with keyboard shortcut (M)</li>
-							<li>✓ Remembers your preference</li>
-						</ul>
-					</div>
-					<div class="bg-canvas rounded-lg p-lg border border-hairline">
-						<div class="bg-canvas-soft rounded h-48 flex items-center justify-center text-mute text-sm">
-							Mirror preview
-						</div>
-					</div>
-				</div>
+		<!-- Feature 3: Mirror Mode -->
+		<div class="feature-block">
+			<div class="feature-text">
+				<h2>Professional Mirror Mode</h2>
+				<p>
+					Built for physical teleprompter rigs. Independent horizontal and vertical mirroring — perfect for glass-mounted setups where you need the text reversed for the camera.
+				</p>
+				<ul class="feature-list">
+					<li>✓ Horizontal flip for glass rigs</li>
+					<li>✓ Vertical flip support</li>
+					<li>✓ Toggle with keyboard shortcut (M)</li>
+					<li>✓ Remembers your preference</li>
+				</ul>
+			</div>
+			<div class="feature-visual">
+				<div class="placeholder-box">🪞</div>
+			</div>
+		</div>
 
-				<!-- Feature 4: Themes -->
-				<div class="grid grid-cols-2 gap-4xl items-center">
-					<div class="bg-canvas rounded-lg p-lg border border-hairline order-2">
-						<div class="space-y-sm">
-							<div class="bg-black text-white p-md rounded text-sm">Black on White</div>
-							<div class="bg-white text-black p-md rounded text-sm border border-hairline">White on Black</div>
-							<div class="bg-black text-yellow-300 p-md rounded text-sm">Yellow on Black</div>
-						</div>
-					</div>
-					<div class="order-1">
-						<h2 class="text-3xl font-semibold text-ink mb-lg">Customizable Themes</h2>
-						<p class="text-lg text-body mb-md">
-							Three professional presets (black-on-white, white-on-black, yellow-on-black) plus custom color picker for full control over readability in any lighting condition.
-						</p>
-						<ul class="space-y-md text-body">
-							<li>✓ Black-on-white (high contrast)</li>
-							<li>✓ White-on-black (low-light)</li>
-							<li>✓ Yellow-on-black (visibility)</li>
-							<li>✓ Custom color picker</li>
-						</ul>
-					</div>
-				</div>
+		<!-- Feature 4: Themes -->
+		<div class="feature-block reverse">
+			<div class="feature-text">
+				<h2>Customizable Themes</h2>
+				<p>
+					Three professional presets (black-on-white, white-on-black, yellow-on-black) plus custom color picker for full control over readability in any lighting condition.
+				</p>
+				<ul class="feature-list">
+					<li>✓ Black-on-white (high contrast)</li>
+					<li>✓ White-on-black (low-light)</li>
+					<li>✓ Yellow-on-black (visibility)</li>
+					<li>✓ Custom color picker</li>
+				</ul>
+			</div>
+			<div class="feature-visual">
+				<div class="placeholder-box">🎨</div>
+			</div>
+		</div>
 
-				<!-- Feature 5: Keyboard Shortcuts -->
-				<div class="grid grid-cols-2 gap-4xl items-center">
-					<div>
-						<h2 class="text-3xl font-semibold text-ink mb-lg">Full Keyboard Control</h2>
-						<p class="text-lg text-body mb-md">
-							Keep your hands free. Use keyboard shortcuts to control playback, adjust speed, toggle mirror mode, and go fullscreen — all without touching the mouse.
-						</p>
-						<ul class="space-y-md text-body font-mono text-sm">
-							<li><span class="font-semibold">Space</span> — Play / Pause</li>
-							<li><span class="font-semibold">↑ / ↓</span> — Increase / Decrease speed</li>
-							<li><span class="font-semibold">M</span> — Toggle mirror</li>
-							<li><span class="font-semibold">F</span> — Fullscreen</li>
-							<li><span class="font-semibold">Esc</span> — Exit fullscreen</li>
-						</ul>
-					</div>
-					<div class="bg-canvas rounded-lg p-lg border border-hairline">
-						<div class="bg-canvas-soft rounded h-48 flex items-center justify-center text-mute text-sm">
-							Keyboard layout
-						</div>
-					</div>
-				</div>
+		<!-- Feature 5: Keyboard Shortcuts -->
+		<div class="feature-block">
+			<div class="feature-text">
+				<h2>Full Keyboard Control</h2>
+				<p>
+					Keep your hands free. Use keyboard shortcuts to control playback, adjust speed, toggle mirror mode, and go fullscreen — all without touching the mouse.
+				</p>
+				<ul class="feature-list">
+					<li><span class="kbd">Space</span> — Play / Pause</li>
+					<li><span class="kbd">↑ / ↓</span> — Increase / Decrease speed</li>
+					<li><span class="kbd">M</span> — Toggle mirror</li>
+					<li><span class="kbd">F</span> — Fullscreen</li>
+					<li><span class="kbd">Esc</span> — Exit fullscreen</li>
+				</ul>
+			</div>
+			<div class="feature-visual">
+				<div class="placeholder-box">⌨️</div>
+			</div>
+		</div>
 
-				<!-- Feature 6: Read Time -->
-				<div class="grid grid-cols-2 gap-4xl items-center">
-					<div class="bg-canvas rounded-lg p-lg border border-hairline order-2">
-						<div class="bg-canvas-soft rounded h-48 flex items-center justify-center text-mute text-sm">
-							Duration calculator
-						</div>
-					</div>
-					<div class="order-1">
-						<h2 class="text-3xl font-semibold text-ink mb-lg">Instant Read Time</h2>
-						<p class="text-lg text-body mb-md">
-							Get an instant estimate of how long your script will take to deliver at your target speaking pace. Plan your shots, nail your timing.
-						</p>
-						<ul class="space-y-md text-body">
-							<li>✓ Live word count</li>
-							<li>✓ Customizable WPM (words per minute)</li>
-							<li>✓ Always visible duration</li>
-						</ul>
-					</div>
-				</div>
+		<!-- Feature 6: Read Time -->
+		<div class="feature-block reverse">
+			<div class="feature-text">
+				<h2>Instant Read Time</h2>
+				<p>
+					Get an instant estimate of how long your script will take to deliver at your target speaking pace. Plan your shots, nail your timing.
+				</p>
+				<ul class="feature-list">
+					<li>✓ Live word count</li>
+					<li>✓ Customizable WPM (words per minute)</li>
+					<li>✓ Always visible duration</li>
+				</ul>
+			</div>
+			<div class="feature-visual">
+				<div class="placeholder-box">⏱️</div>
 			</div>
 		</div>
 	</section>
 
 	<!-- CTA -->
-	<section class="bg-primary text-on-primary py-5xl px-lg">
-		<div class="max-w-4xl mx-auto text-center">
-			<h2 class="text-4xl font-semibold">Ready to deliver your best?</h2>
-			<Button href="/teleprompter" variant="secondary" class="mt-4xl">
-				Launch Teleprompter
-			</Button>
-		</div>
+	<section class="cta-section">
+		<h2>Ready to deliver your best?</h2>
+		<p>Launch the free teleprompter and start creating.</p>
+		<Button href="/teleprompter" variant="secondary">
+			Launch Teleprompter
+		</Button>
 	</section>
 </Layout>
 
 <style>
-	.max-w-4xl {
-		max-width: 56rem;
+	.features-header {
+		text-align: center;
+		padding: 96px 24px;
+		background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+		max-width: 1200px;
+		margin: 0 auto;
 	}
 
-	.max-w-6xl {
-		max-width: 72rem;
+	.features-header h1 {
+		font-size: 2.5rem;
+		font-weight: 700;
+		color: #171717;
+		margin-bottom: 12px;
 	}
 
-	.grid-cols-2 {
+	.features-header p {
+		font-size: 1.125rem;
+		color: #4d4d4d;
+	}
+
+	.features-content {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 96px 24px;
+	}
+
+	.feature-block {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
+		gap: 60px;
+		align-items: center;
+		margin-bottom: 120px;
+	}
+
+	.feature-block.reverse {
+		direction: rtl;
+	}
+
+	.feature-block.reverse .feature-text,
+	.feature-block.reverse .feature-visual {
+		direction: ltr;
+	}
+
+	.feature-text h2 {
+		font-size: 2rem;
+		font-weight: 700;
+		color: #171717;
+		margin-bottom: 16px;
+		line-height: 1.2;
+	}
+
+	.feature-text p {
+		font-size: 1rem;
+		color: #4d4d4d;
+		line-height: 1.8;
+		margin-bottom: 24px;
+	}
+
+	.feature-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.feature-list li {
+		color: #4d4d4d;
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+
+	.kbd {
+		display: inline-block;
+		background: #f5f5f5;
+		border: 1px solid #d0d0d0;
+		border-radius: 4px;
+		padding: 4px 8px;
+		font-family: monospace;
+		font-weight: 600;
+		font-size: 0.85rem;
+		margin-right: 4px;
+		color: #171717;
+	}
+
+	.feature-visual {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+	}
+
+	.placeholder-box {
+		width: 100%;
+		aspect-ratio: 1;
+		background: linear-gradient(135deg, #f5f9ff 0%, #ffffff 100%);
+		border: 2px solid #d3e5ff;
+		border-radius: 16px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 4rem;
+		box-shadow: 0 10px 30px rgba(0, 112, 243, 0.1);
+	}
+
+	.cta-section {
+		padding: 96px 24px;
+		background: linear-gradient(135deg, #171717 0%, #2d2d2d 100%);
+		color: white;
+		text-align: center;
+		max-width: 1200px;
+		margin: 0 auto;
+		border-radius: 16px;
+	}
+
+	.cta-section h2 {
+		font-size: 2.5rem;
+		font-weight: 700;
+		margin-bottom: 16px;
+	}
+
+	.cta-section p {
+		font-size: 1.125rem;
+		opacity: 0.9;
+		margin-bottom: 48px;
 	}
 
 	@media (max-width: 768px) {
-		.grid-cols-2 {
+		.feature-block {
 			grid-template-columns: 1fr;
+			gap: 32px;
+			margin-bottom: 80px;
 		}
 
-		.text-5xl {
-			font-size: 2.25rem;
+		.feature-block.reverse {
+			direction: ltr;
 		}
 
-		.text-3xl {
+		.feature-text h2 {
 			font-size: 1.5rem;
 		}
 
-		.gap-4xl {
-			gap: 2rem;
+		.placeholder-box {
+			font-size: 2rem;
+			aspect-ratio: auto;
+			height: 200px;
 		}
 
-		.order-1 {
-			order: 1;
+		.features-header h1 {
+			font-size: 2rem;
 		}
 
-		.order-2 {
-			order: 2;
+		.cta-section h2 {
+			font-size: 2rem;
 		}
 	}
 </style>

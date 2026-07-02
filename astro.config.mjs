@@ -1,13 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwind from '@tailwindcss/vite';
-import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
+// Static output — builds to ./dist for Cloudflare Pages (and any static host).
 export default defineConfig({
 	site: 'https://teleprompter.com',
-	integrations: [sitemap(), vercel()],
+	integrations: [sitemap()],
 	vite: {
 		plugins: [tailwind()],
 	},

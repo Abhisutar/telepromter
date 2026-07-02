@@ -1,25 +1,162 @@
 ---
 ---
 
-<nav class="fixed top-0 w-full bg-canvas border-b border-hairline z-50">
-	<div class="max-w-7xl mx-auto px-lg h-16 flex items-center justify-between">
-		<a href="/" class="font-semibold text-ink hover:text-body transition-colors">
-			Tele Prompter
+<nav class="navbar">
+	<div class="navbar-container">
+		<a href="/" class="logo">
+			🚀 Tele Prompter
 		</a>
-		<div class="flex items-center gap-md">
-			<a href="/features" class="text-body text-sm hover:text-ink transition-colors">Features</a>
-			<a href="/pricing" class="text-body text-sm hover:text-ink transition-colors">Pricing</a>
-			<a href="/teleprompter" class="px-sm py-xs bg-primary text-on-primary text-sm font-medium rounded-sm hover:opacity-90 transition-opacity">
-				Launch Prompter
-			</a>
+		<div class="nav-center">
+			<a href="/features">Features</a>
+			<a href="/pricing">Pricing</a>
 		</div>
+		<a href="/teleprompter" class="launch-btn">
+			<span>Launch Prompter</span>
+		</a>
 	</div>
 </nav>
 
-<div class="h-16" />
+<div class="navbar-spacer" />
 
-<style>
-	.max-w-7xl {
-		max-width: 1400px;
+<style is:global>
+	.navbar {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		width: 100%;
+		background: rgba(255, 255, 255, 0.95);
+		backdrop-filter: blur(10px);
+		border-bottom: 1px solid #ebebeb;
+		z-index: 50;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	}
+
+	.navbar-container {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 0 24px;
+		height: 64px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+	}
+
+	.logo {
+		flex-shrink: 0;
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: #171717;
+		text-decoration: none;
+		transition: color 0.2s ease;
+		white-space: nowrap;
+	}
+
+	.logo:hover {
+		color: #0070f3;
+	}
+
+	.nav-center {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 32px;
+	}
+
+	.nav-center a {
+		position: relative;
+		color: #4d4d4d;
+		text-decoration: none;
+		font-size: 0.95rem;
+		font-weight: 500;
+		transition: color 0.2s ease;
+		padding: 4px 0;
+	}
+
+	.nav-center a::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		bottom: -2px;
+		width: 0;
+		height: 2px;
+		background: #0070f3;
+		transition: width 0.25s ease;
+	}
+
+	.nav-center a:hover {
+		color: #171717;
+	}
+
+	.nav-center a:hover::after {
+		width: 100%;
+	}
+
+	.launch-btn {
+		flex-shrink: 0;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background: linear-gradient(135deg, #0070f3 0%, #0761d1 100%);
+		color: white;
+		text-decoration: none;
+		padding: 10px 22px;
+		border-radius: 100px;
+		font-weight: 600;
+		font-size: 0.9rem;
+		white-space: nowrap;
+		cursor: pointer;
+		border: none;
+		box-shadow: 0 4px 12px rgba(0, 112, 243, 0.3);
+		transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+		will-change: transform;
+	}
+
+	.launch-btn:hover {
+		transform: translateY(-2px) scale(1.03);
+		box-shadow: 0 8px 20px rgba(0, 112, 243, 0.45);
+		filter: brightness(1.05);
+		color: white;
+	}
+
+	.launch-btn:active {
+		transform: translateY(0) scale(0.97);
+		box-shadow: 0 2px 8px rgba(0, 112, 243, 0.35);
+	}
+
+	.launch-btn:focus-visible {
+		outline: 2px solid #0070f3;
+		outline-offset: 3px;
+	}
+
+	.navbar-spacer {
+		height: 64px;
+	}
+
+	@media (max-width: 768px) {
+		.navbar-container {
+			padding: 0 16px;
+		}
+
+		.nav-center {
+			gap: 16px;
+		}
+
+		.nav-center a {
+			font-size: 0.85rem;
+		}
+
+		.launch-btn {
+			padding: 8px 16px;
+			font-size: 0.8rem;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.nav-center {
+			display: none;
+		}
 	}
 </style>

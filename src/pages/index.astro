@@ -10,107 +10,405 @@ const description = 'The best free teleprompter with built-in script editor, smo
 
 <Layout title={title} description={description}>
 	<!-- Hero Section -->
-	<section class="bg-canvas py-5xl px-lg pt-5xl">
-		<div class="max-w-4xl mx-auto text-center">
-			<Badge>Free & no sign-up required</Badge>
-			<h1 class="text-5xl font-semibold mt-lg leading-tight text-ink">
-				The teleprompter for creators.
-			</h1>
-			<p class="text-xl text-body mt-lg max-w-2xl mx-auto leading-relaxed">
-				Built-in script editor, smooth scrolling, mirror mode, and everything you need to deliver flawless takes. Zero friction, 100% free.
+	<section class="hero-section">
+		<div class="hero-content">
+			<Badge>🚀 Free & no sign-up required</Badge>
+			<h1>Deliver flawless takes</h1>
+			<p class="hero-subtitle">
+				Professional teleprompter for creators. Built-in script editor, smooth scrolling, mirror mode, and everything you need to nail your performance. Zero friction, 100% free.
 			</p>
-			<div class="flex gap-md justify-center mt-4xl">
+			<div class="hero-buttons">
 				<Button href="/teleprompter" variant="primary">Launch Prompter</Button>
-				<Button href="/features" variant="secondary">Learn More</Button>
+				<Button href="/features" variant="secondary">See Features</Button>
+			</div>
+		</div>
+		<div class="hero-visual">
+			<div class="teleprompter-preview">
+				<div class="screen-frame">
+					<div class="screen-content">
+						<div class="text-line">Deliver flawless</div>
+						<div class="text-line">takes with</div>
+						<div class="text-line">professional</div>
+						<div class="text-line">teleprompter</div>
+					</div>
+				</div>
+				<div class="screen-glow"></div>
 			</div>
 		</div>
 	</section>
 
+	<!-- Stats Section -->
+	<section class="stats-section">
+		<div class="stat-item">
+			<div class="stat-number">100%</div>
+			<div class="stat-label">Free Forever</div>
+		</div>
+		<div class="stat-item">
+			<div class="stat-number">0s</div>
+			<div class="stat-label">Setup Time</div>
+		</div>
+		<div class="stat-item">
+			<div class="stat-number">∞</div>
+			<div class="stat-label">Scripts</div>
+		</div>
+	</section>
+
 	<!-- Features Section -->
-	<section class="bg-canvas-soft py-5xl px-lg">
-		<div class="max-w-6xl mx-auto">
-			<div class="text-center mb-5xl">
-				<h2 class="text-4xl font-semibold text-ink">
-					Built for creators.
-				</h2>
-				<p class="text-lg text-body mt-md">
-					Everything you need to nail your performance in one tool.
-				</p>
+	<section class="features-section">
+		<div class="features-header">
+			<h2>Powerful Features</h2>
+			<p>Everything you need to deliver perfect takes</p>
+		</div>
+		<div class="features-grid">
+			<Card>
+				<div class="feature-icon">📝</div>
+				<h3>Script Editor</h3>
+				<p>Write and edit your script directly in the prompter. Autosaves to your device — no login required.</p>
+			</Card>
+			<Card>
+				<div class="feature-icon">⚡</div>
+				<h3>Smooth Scrolling</h3>
+				<p>Precise speed control with adjustable scroll rate. Countdown timer to get you ready.</p>
+			</Card>
+			<Card>
+				<div class="feature-icon">🪞</div>
+				<h3>Mirror Mode</h3>
+				<p>Horizontal and vertical mirroring for physical teleprompter glass. Perfect for rig setups.</p>
+			</Card>
+			<Card>
+				<div class="feature-icon">🎨</div>
+				<h3>Custom Themes</h3>
+				<p>Black-on-white, white-on-black, yellow-on-black, or custom colors. Full control.</p>
+			</Card>
+			<Card>
+				<div class="feature-icon">⌨️</div>
+				<h3>Keyboard Shortcuts</h3>
+				<p>Spacebar to play, arrow keys to adjust speed, M for mirror, F for fullscreen.</p>
+			</Card>
+			<Card>
+				<div class="feature-icon">⏱️</div>
+				<h3>Read Time</h3>
+				<p>Get an instant estimate of how long your script will take to deliver at your pace.</p>
+			</Card>
+		</div>
+	</section>
+
+	<!-- How It Works Section -->
+	<section class="how-it-works">
+		<h2>How It Works</h2>
+		<div class="steps-grid">
+			<div class="step">
+				<div class="step-number">1</div>
+				<h3>Paste Your Script</h3>
+				<p>Copy and paste your script into the editor. It autosaves instantly.</p>
 			</div>
-			<div class="grid grid-cols-3 gap-lg">
-				<Card>
-					<h3 class="text-lg font-semibold text-ink mb-md">Script Editor</h3>
-					<p class="text-sm text-body">Write and edit your script directly in the prompter. Autosaves to your device — no login required.</p>
-				</Card>
-				<Card>
-					<h3 class="text-lg font-semibold text-ink mb-md">Smooth Scrolling</h3>
-					<p class="text-sm text-body">Precise speed control with adjustable scroll rate. Countdown timer to get you ready, then a perfect delivery.</p>
-				</Card>
-				<Card>
-					<h3 class="text-lg font-semibold text-ink mb-md">Mirror Mode</h3>
-					<p class="text-sm text-body">Horizontal and vertical mirroring for use with physical teleprompter glass. Perfect for rig setups.</p>
-				</Card>
-				<Card>
-					<h3 class="text-lg font-semibold text-ink mb-md">Custom Themes</h3>
-					<p class="text-sm text-body">Black-on-white, white-on-black, yellow-on-black, or pick your own colors. Full control over readability.</p>
-				</Card>
-				<Card>
-					<h3 class="text-lg font-semibold text-ink mb-md">Keyboard Shortcuts</h3>
-					<p class="text-sm text-body">Spacebar to play/pause, arrow keys to adjust speed, M for mirror, F for fullscreen. Keep your hands free.</p>
-				</Card>
-				<Card>
-					<h3 class="text-lg font-semibold text-ink mb-md">Read Time</h3>
-					<p class="text-sm text-body">Get an instant estimate of how long your script will take to deliver at your speaking pace.</p>
-				</Card>
+			<div class="step">
+				<div class="step-number">2</div>
+				<h3>Adjust Settings</h3>
+				<p>Set your scroll speed, font size, and preferred theme or mirror mode.</p>
+			</div>
+			<div class="step">
+				<div class="step-number">3</div>
+				<h3>Hit Play</h3>
+				<p>Start the countdown and deliver your perfect take. Pause, resume, or restart anytime.</p>
 			</div>
 		</div>
 	</section>
 
 	<!-- CTA Section -->
-	<section class="bg-primary text-on-primary py-5xl px-lg">
-		<div class="max-w-4xl mx-auto text-center">
-			<h2 class="text-4xl font-semibold">
-				Ready to nail your next take?
-			</h2>
-			<p class="text-lg mt-md opacity-90">
-				No credit card, no account, no watermark. Just you and the prompter.
-			</p>
-			<Button href="/teleprompter" variant="secondary" class="mt-4xl">
-				Launch Prompter
-			</Button>
-		</div>
+	<section class="cta-section">
+		<h2>Ready to nail your next take?</h2>
+		<p>No credit card, no account, no watermark. Just you and the prompter.</p>
+		<Button href="/teleprompter" variant="secondary">
+			Launch Teleprompter
+		</Button>
 	</section>
 </Layout>
 
 <style>
-	.max-w-4xl {
-		max-width: 56rem;
+	.hero-section {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
+		align-items: center;
+		padding: 96px 24px;
+		background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+		max-width: 1200px;
+		margin: 0 auto;
 	}
 
-	.max-w-6xl {
-		max-width: 72rem;
+	.hero-content h1 {
+		font-size: 3.5rem;
+		font-weight: 700;
+		color: #171717;
+		line-height: 1.1;
+		margin: 24px 0;
 	}
 
-	.grid-cols-3 {
+	.hero-subtitle {
+		font-size: 1.125rem;
+		color: #4d4d4d;
+		line-height: 1.6;
+		margin: 24px 0;
+		max-width: 500px;
+	}
+
+	.hero-buttons {
+		display: flex;
+		gap: 16px;
+		margin-top: 48px;
+		flex-wrap: wrap;
+	}
+
+	.hero-visual {
+		position: relative;
+		height: 400px;
+	}
+
+	.teleprompter-preview {
+		position: relative;
+		width: 100%;
+		height: 100%;
+	}
+
+	.screen-frame {
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+		border-radius: 20px;
+		padding: 20px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		overflow: hidden;
+	}
+
+	.screen-content {
+		text-align: center;
+		color: #ffd700;
+		font-size: 1.75rem;
+		font-weight: 600;
+		line-height: 1.6;
+		text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+	}
+
+	.text-line {
+		margin: 12px 0;
+		animation: fadeInSlide 0.8s ease-out forwards;
+	}
+
+	.text-line:nth-child(1) { animation-delay: 0s; }
+	.text-line:nth-child(2) { animation-delay: 0.1s; }
+	.text-line:nth-child(3) { animation-delay: 0.2s; }
+	.text-line:nth-child(4) { animation-delay: 0.3s; }
+
+	@keyframes fadeInSlide {
+		from {
+			opacity: 0;
+			transform: translateY(10px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	.screen-glow {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: 300px;
+		height: 300px;
+		background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+		border-radius: 50%;
+		pointer-events: none;
+	}
+
+	.stats-section {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+		padding: 60px 24px;
+		max-width: 1200px;
+		margin: 0 auto;
+		background: #f5f5f5;
+		border-radius: 16px;
+		margin-top: -80px;
+		position: relative;
+		z-index: 10;
+	}
+
+	.stat-item {
+		text-align: center;
+		padding: 32px 24px;
+	}
+
+	.stat-number {
+		font-size: 2.5rem;
+		font-weight: 700;
+		color: #0070f3;
+		margin-bottom: 8px;
+	}
+
+	.stat-label {
+		font-size: 1rem;
+		color: #4d4d4d;
+		font-weight: 500;
+	}
+
+	.features-section {
+		padding: 96px 24px;
+		background: #ffffff;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.features-header {
+		text-align: center;
+		margin-bottom: 60px;
+	}
+
+	.features-header h2 {
+		font-size: 2.5rem;
+		font-weight: 700;
+		color: #171717;
+		margin-bottom: 12px;
+	}
+
+	.features-header p {
+		font-size: 1.125rem;
+		color: #4d4d4d;
+	}
+
+	.features-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+	}
+
+	.feature-icon {
+		font-size: 2.5rem;
+		margin-bottom: 12px;
+		display: block;
+	}
+
+	.how-it-works {
+		padding: 96px 24px;
+		background: #fafafa;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.how-it-works h2 {
+		font-size: 2.5rem;
+		font-weight: 700;
+		color: #171717;
+		text-align: center;
+		margin-bottom: 60px;
+	}
+
+	.steps-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 40px;
+	}
+
+	.step {
+		text-align: center;
+		padding: 40px 24px;
+		background: #ffffff;
+		border-radius: 12px;
+		border: 1px solid #ebebeb;
+	}
+
+	.step-number {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 60px;
+		height: 60px;
+		background: linear-gradient(135deg, #0070f3 0%, #0761d1 100%);
+		color: white;
+		font-size: 1.75rem;
+		font-weight: 700;
+		border-radius: 50%;
+		margin-bottom: 24px;
+	}
+
+	.step h3 {
+		font-size: 1.25rem;
+		font-weight: 600;
+		color: #171717;
+		margin-bottom: 12px;
+	}
+
+	.step p {
+		color: #4d4d4d;
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+
+	.cta-section {
+		padding: 96px 24px;
+		background: linear-gradient(135deg, #171717 0%, #2d2d2d 100%);
+		color: white;
+		text-align: center;
+		max-width: 1200px;
+		margin: 0 auto;
+		border-radius: 16px;
+	}
+
+	.cta-section h2 {
+		font-size: 2.5rem;
+		font-weight: 700;
+		margin-bottom: 16px;
+	}
+
+	.cta-section p {
+		font-size: 1.125rem;
+		opacity: 0.9;
+		margin-bottom: 48px;
 	}
 
 	@media (max-width: 768px) {
-		.grid-cols-3 {
+		.hero-section {
+			grid-template-columns: 1fr;
+			gap: 48px;
+			padding: 60px 24px;
+		}
+
+		.hero-content h1 {
+			font-size: 2.5rem;
+		}
+
+		.hero-visual {
+			height: 300px;
+		}
+
+		.stats-section {
+			grid-template-columns: 1fr;
+			margin-top: -40px;
+		}
+
+		.features-grid {
 			grid-template-columns: 1fr;
 		}
 
-		.text-5xl {
-			font-size: 2.25rem;
+		.steps-grid {
+			grid-template-columns: 1fr;
+			gap: 24px;
 		}
 
-		.text-4xl {
-			font-size: 1.875rem;
+		.hero-buttons {
+			flex-direction: column;
 		}
 
-		.gap-lg {
-			gap: 1.5rem;
+		.hero-buttons :global(a),
+		.hero-buttons :global(button) {
+			width: 100%;
 		}
 	}
 </style>

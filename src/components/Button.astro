@@ -4,32 +4,88 @@ interface Props {
 	variant?: 'primary' | 'secondary';
 	size?: 'sm' | 'lg';
 	class?: string;
+	disabled?: boolean;
 }
 
-const { href, variant = 'primary', size = 'lg', class: className } = Astro.props;
+const { href, variant = 'primary', size = 'lg', class: className, disabled = false } = Astro.props;
 
-const baseClasses = 'inline-flex items-center justify-center rounded-pill font-medium transition-opacity hover:opacity-90 no-underline';
-
-const variantClasses = {
-	primary: 'bg-primary text-on-primary',
-	secondary: 'bg-canvas text-ink border border-hairline',
-};
-
-const sizeClasses = {
-	sm: 'px-xs py-sm text-sm',
-	lg: 'px-sm py-md text-base',
-};
-
-const classes = [
-	baseClasses,
-	variantClasses[variant],
-	sizeClasses[size],
-	className,
-].filter(Boolean).join(' ');
+const classes = ['btn-component', `btn-${variant}`, `btn-${size}`, className]
+	.filter(Boolean)
+	.join(' ');
 ---
 
-{href ? (
+{href && !disabled ? (
 	<a href={href} class={classes}><slot /></a>
 ) : (
-	<button class={classes}><slot /></button>
+	<button class={classes} disabled={disabled}><slot /></button>
 )}
+
+<style is:global>
+	.btn-component {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 100px;
+		font-weight: 600;
+		text-decoration: none;
+		cursor: pointer;
+		border: none;
+		white-space: nowrap;
+		transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+		will-change: transform;
+	}
+
+	.btn-component:hover {
+		transform: translateY(-2px);
+	}
+
+	.btn-component:active {
+		transform: translateY(0) scale(0.97);
+	}
+
+	.btn-component:focus-visible {
+		outline: 2px solid #0070f3;
+		outline-offset: 3px;
+	}
+
+	.btn-component:disabled {
+		cursor: not-allowed;
+		opacity: 0.5;
+		transform: none;
+	}
+
+	.btn-lg {
+		padding: 14px 28px;
+		font-size: 1rem;
+	}
+
+	.btn-sm {
+		padding: 8px 16px;
+		font-size: 0.875rem;
+	}
+
+	.btn-primary {
+		background: linear-gradient(135deg, #0070f3 0%, #0761d1 100%);
+		color: #ffffff;
+		box-shadow: 0 4px 12px rgba(0, 112, 243, 0.3);
+	}
+
+	.btn-primary:hover {
+		box-shadow: 0 8px 20px rgba(0, 112, 243, 0.45);
+		filter: brightness(1.05);
+		color: #ffffff;
+	}
+
+	.btn-secondary {
+		background: #ffffff;
+		color: #171717;
+		border: 1px solid #ebebeb;
+	}
+
+	.btn-secondary:hover {
+		background: #fafafa;
+		border-color: #d3e5ff;
+		color: #171717;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	}
+</style>

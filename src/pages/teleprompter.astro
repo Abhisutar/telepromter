@@ -1,241 +1,448 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { AstroBuiltinAttributes } from 'astro';
 
 const title = 'Teleprompter - Free Online Script Tool | Tele Prompter';
 const description = 'Free online teleprompter with built-in script editor, smooth scrolling, and professional features. Write, edit, and perform your script seamlessly.';
 ---
 
 <Layout title={title} description={description}>
-	<div class="teleprompter-app pt-16">
-		<div class="flex h-[calc(100vh-4rem)]">
-			<!-- Editor Panel (Desktop) / Tab (Mobile) -->
-			<aside class="hidden md:flex md:w-96 bg-canvas border-r border-hairline flex-col p-lg overflow-hidden">
-				<h2 class="text-sm font-semibold text-ink mb-md">Script</h2>
-				<textarea
-					id="script-input"
-					class="flex-1 p-md bg-canvas-soft border border-hairline rounded-md text-sm font-mono resize-none focus:outline-none focus:ring-2 focus:ring-link"
-					placeholder="Paste or type your script here..."
-				></textarea>
-				<div class="mt-md text-xs text-body">
-					Estimated duration: <span id="duration" class="font-semibold">~0m</span>
-				</div>
-			</aside>
+	<div class="tp-app">
+		<!-- Script Editor Sidebar -->
+		<aside class="tp-sidebar">
+			<div class="tp-sidebar-header">
+				<h2>Your Script</h2>
+				<button id="clear-btn" class="tp-clear-btn" type="button" title="Clear script">Clear</button>
+			</div>
+			<textarea
+				id="script-input"
+				class="tp-textarea"
+				placeholder="Paste or type your script here…"
+			></textarea>
+			<div class="tp-meta">
+				<span>Words: <span id="word-count" class="tp-strong">0</span></span>
+				<span>Duration: <span id="duration" class="tp-strong">~0m</span></span>
+			</div>
 
-			<!-- Scroll Container (Main) -->
-			<main class="flex-1 flex flex-col bg-canvas-soft">
-				<!-- Display Area -->
-				<div id="scroll-container" class="flex-1 overflow-y-auto p-4xl flex items-center justify-center">
-					<div id="text-content" class="text-center max-w-2xl text-4xl leading-relaxed font-sans text-ink"></div>
-				</div>
-
-				<!-- Countdown -->
-				<div id="countdown" class="text-center text-6xl font-bold text-primary mb-5xl"></div>
-
-				<!-- Control Tray (Desktop) -->
-				<div class="hidden md:flex bg-canvas border-t border-hairline p-lg gap-md items-center justify-between flex-wrap">
-					<!-- Playback Controls -->
-					<div class="flex gap-md">
-						<button id="play-btn" class="px-md py-sm bg-success text-on-primary rounded-sm font-medium text-sm hover:opacity-90 transition-opacity">
-							Play
-						</button>
-						<button id="pause-btn" class="hidden px-md py-sm bg-error text-on-primary rounded-sm font-medium text-sm hover:opacity-90 transition-opacity">
-							Pause
-						</button>
-						<button id="restart-btn" class="px-md py-sm bg-body text-on-primary rounded-sm font-medium text-sm hover:opacity-90 transition-opacity">
-							Restart
-						</button>
-					</div>
-
-					<!-- Speed Control -->
-					<div class="flex items-center gap-md">
-						<label class="text-sm text-body">Speed:</label>
-						<input
-							id="speed-slider"
-							type="range"
-							min="10"
-							max="200"
-							value="60"
-							class="w-32"
-						/>
-						<span class="text-sm text-body min-w-16">60 px/s</span>
-					</div>
-
-					<!-- Font Size Control -->
-					<div class="flex items-center gap-md">
-						<label class="text-sm text-body">Font:</label>
-						<input
-							id="font-size-slider"
-							type="range"
-							min="16"
-							max="72"
-							value="32"
-							class="w-32"
-						/>
-						<span class="text-sm text-body min-w-12">32px</span>
-					</div>
-
-					<!-- Words Per Line Control -->
-					<div class="flex items-center gap-md">
-						<label class="text-sm text-body">Words/Line:</label>
-						<input
-							id="words-per-line-slider"
-							type="range"
-							min="1"
-							max="20"
-							value="10"
-							class="w-32"
-						/>
-						<span class="text-sm text-body min-w-12">10</span>
-					</div>
-
-					<!-- Theme Selector -->
-					<div class="flex items-center gap-md">
-						<label for="theme-select" class="text-sm text-body">Theme:</label>
-						<select id="theme-select" class="px-sm py-xs bg-canvas border border-hairline rounded-sm text-sm">
-							<option value="black-white">Black on White</option>
-							<option value="white-black">White on Black</option>
-							<option value="yellow-black">Yellow on Black</option>
-						</select>
-					</div>
-
-					<!-- Mirror Buttons -->
-					<div class="flex gap-md">
-						<button id="mirror-h-btn" class="px-md py-sm bg-canvas border border-hairline rounded-sm text-sm hover:bg-canvas-soft transition-colors" title="Mirror Horizontally (M)">
-							Mirror H
-						</button>
-						<button id="mirror-v-btn" class="px-md py-sm bg-canvas border border-hairline rounded-sm text-sm hover:bg-canvas-soft transition-colors" title="Mirror Vertically">
-							Mirror V
-						</button>
-					</div>
-
-					<!-- Fullscreen Button -->
-					<button id="fullscreen-btn" class="px-md py-sm bg-primary text-on-primary rounded-sm font-medium text-sm hover:opacity-90 transition-opacity" title="Fullscreen (F)">
-						Fullscreen
-					</button>
+			<div class="tp-settings">
+				<!-- Words per line -->
+				<div class="tp-field">
+					<label for="words-per-line-slider">
+						Words per line
+						<span id="words-display" class="tp-value">10</span>
+					</label>
+					<input id="words-per-line-slider" type="range" min="1" max="20" value="10" />
 				</div>
 
-				<!-- Mobile Editor / Controls (Bottom Sheet Style) -->
-				<div class="md:hidden bg-canvas border-t border-hairline p-md">
-					<div class="mb-md">
-						<textarea
-							id="script-input-mobile"
-							class="w-full p-sm bg-canvas-soft border border-hairline rounded-md text-sm font-mono h-24 resize-none focus:outline-none focus:ring-2 focus:ring-link"
-							placeholder="Paste or type your script..."
-						></textarea>
-					</div>
-					<div class="flex gap-sm mb-md overflow-x-auto pb-sm">
-						<button id="play-btn-mobile" class="px-sm py-xs bg-success text-on-primary rounded-sm font-medium text-xs whitespace-nowrap">
-							Play
-						</button>
-						<button id="pause-btn-mobile" class="hidden px-sm py-xs bg-error text-on-primary rounded-sm font-medium text-xs whitespace-nowrap">
-							Pause
-						</button>
-						<button id="restart-btn-mobile" class="px-sm py-xs bg-body text-on-primary rounded-sm font-medium text-xs whitespace-nowrap">
-							Restart
-						</button>
-						<button id="mirror-h-btn-mobile" class="px-sm py-xs bg-canvas border border-hairline rounded-sm text-xs whitespace-nowrap">
-							Mirror H
-						</button>
-						<button id="fullscreen-btn-mobile" class="px-sm py-xs bg-primary text-on-primary rounded-sm font-medium text-xs whitespace-nowrap">
-							Fullscreen
-						</button>
-					</div>
-					<input id="speed-slider-mobile" type="range" min="10" max="200" value="60" class="w-full" />
-					<div class="text-xs text-body mt-sm">Speed: <span id="speed-display">60 px/s</span> | Words/Line: <span id="words-display">10</span></div>
-					<input id="words-per-line-slider-mobile" type="range" min="1" max="20" value="10" class="w-full mt-sm" />
-					<div class="text-xs text-body mt-sm">Duration: <span id="duration-mobile">~0m</span></div>
+				<!-- Font size -->
+				<div class="tp-field">
+					<label for="font-size-slider">
+						Font size
+						<span id="font-value" class="tp-value">32px</span>
+					</label>
+					<input id="font-size-slider" type="range" min="16" max="120" value="32" />
 				</div>
-			</main>
-		</div>
+
+				<!-- Speed -->
+				<div class="tp-field">
+					<label for="speed-slider">
+						Scroll speed
+						<span id="speed-value" class="tp-value">60 px/s</span>
+					</label>
+					<input id="speed-slider" type="range" min="10" max="200" value="60" />
+				</div>
+
+				<!-- Theme -->
+				<div class="tp-field">
+					<label for="theme-select">Theme</label>
+					<select id="theme-select" class="tp-select">
+						<option value="black-white">Black on White</option>
+						<option value="white-black">White on Black</option>
+						<option value="yellow-black">Yellow on Black</option>
+					</select>
+				</div>
+
+				<!-- Mirror -->
+				<div class="tp-field">
+					<label>Mirror</label>
+					<div class="tp-mirror-row">
+						<button id="mirror-h-btn" class="tp-toggle" type="button" title="Mirror Horizontally (M)">Flip H</button>
+						<button id="mirror-v-btn" class="tp-toggle" type="button" title="Mirror Vertically">Flip V</button>
+					</div>
+				</div>
+			</div>
+		</aside>
+
+		<!-- Prompter Main Area -->
+		<main class="tp-main">
+			<!-- Control Bar -->
+			<div class="tp-controls">
+				<button id="play-btn" class="tp-btn tp-btn-play" type="button">▶ Play</button>
+				<button id="pause-btn" class="tp-btn tp-btn-pause hidden" type="button">⏸ Pause</button>
+				<button id="restart-btn" class="tp-btn tp-btn-neutral" type="button">↺ Restart</button>
+				<button id="fullscreen-btn" class="tp-btn tp-btn-dark" type="button" title="Fullscreen (F)">⛶ Fullscreen</button>
+				<span class="tp-hint">Space = Play/Pause · ↑↓ = Speed · M = Mirror · F = Fullscreen</span>
+			</div>
+
+			<!-- Display Area -->
+			<div class="tp-stage">
+				<div id="scroll-container" class="tp-scroll">
+					<div id="text-content" class="tp-text">
+						<p>Add your script in the editor to get started →</p>
+					</div>
+				</div>
+				<div id="countdown" class="tp-countdown"></div>
+			</div>
+		</main>
 	</div>
 
 	<script type="module">
 		import { TelePrompter } from '../scripts/teleprompter';
 
-		// Initialize teleprompter immediately
+		let initialized = false;
 		const initTelePrompter = () => {
+			if (initialized) return;
+			initialized = true;
 			try {
 				new TelePrompter();
 				console.log('✅ TelePrompter initialized successfully');
 			} catch (error) {
 				console.error('❌ Error initializing TelePrompter:', error);
+				const textContent = document.querySelector('#text-content');
+				if (textContent) {
+					textContent.innerHTML = `<div style="color: red; font-size: 18px;">Error loading teleprompter. Please refresh the page.</div>`;
+				}
 			}
 		};
 
-		// Initialize when DOM is ready
-		if (document.readyState === 'loading') {
-			document.addEventListener('DOMContentLoaded', initTelePrompter);
-		} else {
-			// DOM already loaded, initialize immediately
-			setTimeout(initTelePrompter, 0);
-		}
+		// Extra UI wiring not owned by the TelePrompter class:
+		// live word count + clear button.
+		const setupExtras = () => {
+			const editor = document.getElementById('script-input');
+			const wordCountEl = document.getElementById('word-count');
+			const clearBtn = document.getElementById('clear-btn');
 
-		// Fallback: also try after a short delay
-		setTimeout(initTelePrompter, 100);
+			const updateWordCount = () => {
+				if (!editor || !wordCountEl) return;
+				const t = editor.value.trim();
+				wordCountEl.textContent = t ? String(t.split(/\s+/).length) : '0';
+			};
+
+			editor?.addEventListener('input', updateWordCount);
+			clearBtn?.addEventListener('click', () => {
+				if (!editor) return;
+				editor.value = '';
+				editor.dispatchEvent(new Event('input', { bubbles: true }));
+				editor.focus();
+			});
+			updateWordCount();
+		};
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', () => {
+				initTelePrompter();
+				setupExtras();
+			});
+		} else {
+			initTelePrompter();
+			setupExtras();
+		}
 	</script>
 
 	<style is:global>
-		html,
-		body {
+		.tp-app {
+			height: calc(100vh - 64px);
+			display: flex;
+			overflow: hidden;
+			background: #fafafa;
+		}
+
+		/* ---------- Sidebar ---------- */
+		.tp-sidebar {
+			width: 360px;
+			flex-shrink: 0;
+			background: #ffffff;
+			border-right: 1px solid #ebebeb;
+			display: flex;
+			flex-direction: column;
+			padding: 20px;
+			overflow-y: auto;
+		}
+
+		.tp-sidebar-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 12px;
+		}
+
+		.tp-sidebar-header h2 {
+			font-size: 0.95rem;
+			font-weight: 700;
+			color: #171717;
+			margin: 0;
+		}
+
+		.tp-clear-btn {
+			background: none;
+			border: 1px solid #ebebeb;
+			color: #888888;
+			font-size: 0.75rem;
+			font-weight: 600;
+			padding: 4px 10px;
+			border-radius: 6px;
+			cursor: pointer;
+			transition: all 0.2s ease;
+		}
+
+		.tp-clear-btn:hover {
+			color: #ee0000;
+			border-color: #f7d4d6;
+			background: #fff5f5;
+		}
+
+		.tp-textarea {
+			flex: 1;
+			min-height: 180px;
+			width: 100%;
+			box-sizing: border-box;
+			padding: 14px;
+			background: #fafafa;
+			border: 1px solid #ebebeb;
+			border-radius: 10px;
+			font-size: 0.9rem;
+			font-family: var(--font-mono, monospace);
+			line-height: 1.6;
+			color: #171717;
+			resize: none;
+			transition: border-color 0.2s ease, box-shadow 0.2s ease;
+		}
+
+		.tp-textarea:focus {
+			outline: none;
+			border-color: #0070f3;
+			box-shadow: 0 0 0 3px rgba(0, 112, 243, 0.12);
+			background: #ffffff;
+		}
+
+		.tp-meta {
+			display: flex;
+			justify-content: space-between;
+			font-size: 0.8rem;
+			color: #4d4d4d;
+			margin: 12px 0 8px;
+		}
+
+		.tp-strong {
+			font-weight: 700;
+			color: #171717;
+		}
+
+		/* ---------- Settings ---------- */
+		.tp-settings {
+			display: flex;
+			flex-direction: column;
+			gap: 18px;
+			margin-top: 12px;
+			padding-top: 18px;
+			border-top: 1px solid #ebebeb;
+		}
+
+		.tp-field {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		.tp-field label {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			font-size: 0.8rem;
+			font-weight: 600;
+			color: #4d4d4d;
+		}
+
+		.tp-value {
+			font-size: 0.8rem;
+			font-weight: 700;
+			color: #0070f3;
+			background: #f0f7ff;
+			padding: 2px 8px;
+			border-radius: 6px;
+		}
+
+		.tp-field input[type="range"] {
+			width: 100%;
+			accent-color: #0070f3;
+			cursor: pointer;
+		}
+
+		.tp-select {
+			width: 100%;
+			padding: 8px 10px;
+			border: 1px solid #ebebeb;
+			border-radius: 8px;
+			font-size: 0.85rem;
+			background: #ffffff;
+			color: #171717;
+			cursor: pointer;
+		}
+
+		.tp-select:focus {
+			outline: none;
+			border-color: #0070f3;
+		}
+
+		.tp-mirror-row {
+			display: flex;
+			gap: 8px;
+		}
+
+		.tp-toggle {
+			flex: 1;
+			padding: 8px;
+			border: 1px solid #ebebeb;
+			background: #ffffff;
+			color: #4d4d4d;
+			border-radius: 8px;
+			font-size: 0.8rem;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.2s ease;
+		}
+
+		.tp-toggle:hover {
+			border-color: #d3e5ff;
+			background: #fafbff;
+		}
+
+		.tp-toggle.active {
+			background: #0070f3;
+			border-color: #0070f3;
+			color: #ffffff;
+		}
+
+		/* ---------- Main ---------- */
+		.tp-main {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+		}
+
+		.tp-controls {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			padding: 14px 20px;
+			background: #ffffff;
+			border-bottom: 1px solid #ebebeb;
+			flex-wrap: wrap;
+		}
+
+		.tp-btn {
+			padding: 9px 16px;
+			border: none;
+			border-radius: 8px;
+			font-size: 0.85rem;
+			font-weight: 600;
+			cursor: pointer;
+			color: #ffffff;
+			transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+		}
+
+		.tp-btn:hover {
+			transform: translateY(-1px);
+			filter: brightness(1.05);
+		}
+
+		.tp-btn:active {
+			transform: translateY(0) scale(0.97);
+		}
+
+		.tp-btn-play { background: #00875a; box-shadow: 0 3px 10px rgba(0, 135, 90, 0.3); }
+		.tp-btn-pause { background: #ee0000; box-shadow: 0 3px 10px rgba(238, 0, 0, 0.3); }
+		.tp-btn-neutral { background: #4d4d4d; }
+		.tp-btn-dark { background: #171717; }
+
+		.tp-hint {
+			margin-left: auto;
+			font-size: 0.72rem;
+			color: #888888;
+		}
+
+		.tp-stage {
+			position: relative;
+			flex: 1;
+			min-height: 0;
+		}
+
+		.tp-scroll {
 			height: 100%;
-			overflow: hidden;
-		}
-
-		.teleprompter-app {
-			height: 100vh;
-			overflow: hidden;
-		}
-
-		#scroll-container {
-			background-color: #fff;
-			color: #000;
+			overflow-y: auto;
+			padding: 15vh 8%;
+			background: #ffffff;
+			color: #000000;
 			transition: background-color 0.2s, color 0.2s;
 		}
 
-		#text-content {
+		.tp-text {
+			max-width: 900px;
+			margin: 0 auto;
+			text-align: center;
+			font-size: 32px;
+			line-height: 1.8;
+			font-weight: 600;
 			white-space: pre-wrap;
 			word-wrap: break-word;
 			user-select: none;
 		}
 
-		button {
-			display: inline-block;
-			cursor: pointer;
-			padding: 8px 16px;
-			font-size: 14px;
-			border: none;
-			border-radius: 4px;
-			transition: opacity 0.2s, background-color 0.2s;
-		}
-
-		button:hover {
-			opacity: 0.9;
+		.tp-countdown {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			font-size: 8rem;
+			font-weight: 800;
+			color: #0070f3;
+			text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+			pointer-events: none;
 		}
 
 		.hidden {
 			display: none !important;
 		}
 
-		#pause-btn.hidden,
-		#pause-btn-mobile.hidden {
-			display: none !important;
-		}
-
-		button.active {
-			background-color: #0070f3;
-			color: #fff;
-		}
-
-		@media (max-width: 768px) {
-			.flex.h-\[calc\(100vh-4rem\)\] {
+		/* ---------- Responsive ---------- */
+		@media (max-width: 900px) {
+			.tp-app {
 				flex-direction: column;
 				height: auto;
+				overflow: visible;
 			}
 
-			#scroll-container {
+			.tp-sidebar {
+				width: 100%;
+				box-sizing: border-box;
+				border-right: none;
+				border-bottom: 1px solid #ebebeb;
+			}
+
+			.tp-textarea {
+				min-height: 140px;
+			}
+
+			.tp-stage {
 				height: 60vh;
-				min-height: 300px;
+			}
+
+			.tp-hint {
+				display: none;
+			}
+
+			.tp-countdown {
+				font-size: 5rem;
 			}
 		}
 	</style>
