@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+---
+
+<Layout title="404 - Page Not Found | Tele Prompter" description="The page you're looking for doesn't exist.">
+	<section class="bg-canvas py-5xl px-lg pt-5xl min-h-screen flex items-center">
+		<div class="max-w-2xl mx-auto text-center w-full">
+			<h1 class="text-7xl font-bold text-primary mb-lg">404</h1>
+			<h2 class="text-3xl font-semibold text-ink mb-md">Page not found.</h2>
+			<p class="text-lg text-body mb-4xl">
+				We couldn't find the page you're looking for. Check the URL or head back home.
+			</p>
+			<div class="flex gap-md justify-center">
+				<Button href="/">Go Home</Button>
+				<Button href="/teleprompter" variant="secondary">Launch Prompter</Button>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.max-w-2xl {
+		max-width: 42rem;
+	}
+</style>

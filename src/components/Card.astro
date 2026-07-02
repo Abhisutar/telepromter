@@ -1,0 +1,14 @@
+---
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+const classes = ['bg-canvas rounded-md p-lg border border-hairline', className]
+	.filter(Boolean)
+	.join(' ');
+---
+
+<div class={classes}>
+	<slot />
+</div>

@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import Badge from '../components/Badge.astro';
+
+const title = 'Pricing - Tele Prompter';
+const description = 'Tele Prompter pricing: free forever with all core features, plus upcoming Pro features.';
+---
+
+<Layout title={title} description={description}>
+	<section class="bg-canvas py-5xl px-lg pt-5xl">
+		<div class="max-w-4xl mx-auto text-center">
+			<h1 class="text-5xl font-semibold text-ink mb-lg">Simple, honest pricing.</h1>
+			<p class="text-xl text-body">Start free. Stay free. Upgrade when you're ready.</p>
+		</div>
+	</section>
+
+	<!-- Pricing Cards -->
+	<section class="bg-canvas-soft py-5xl px-lg">
+		<div class="max-w-6xl mx-auto">
+			<div class="grid grid-cols-2 gap-4xl max-w-3xl mx-auto">
+				<!-- Free Tier -->
+				<Card class="bg-canvas">
+					<Badge class="mb-md">Current Plan</Badge>
+					<h2 class="text-2xl font-semibold text-ink mb-sm">Free</h2>
+					<p class="text-sm text-body mb-lg">
+						Everything you need to create and deliver great scripts.
+					</p>
+					<div class="mb-lg">
+						<span class="text-3xl font-bold text-ink">$0</span>
+						<span class="text-body text-sm">/month</span>
+					</div>
+					<Button href="/teleprompter" variant="primary">Get Started</Button>
+					<div class="mt-lg space-y-sm">
+						<p class="text-sm text-body">✓ Built-in script editor</p>
+						<p class="text-sm text-body">✓ Smooth scrolling</p>
+						<p class="text-sm text-body">✓ Mirror mode</p>
+						<p class="text-sm text-body">✓ Custom themes</p>
+						<p class="text-sm text-body">✓ Keyboard shortcuts</p>
+						<p class="text-sm text-body">✓ No signup required</p>
+						<p class="text-sm text-body">✓ Forever free</p>
+					</div>
+				</Card>
+
+				<!-- Pro Tier -->
+				<Card class="bg-primary text-on-primary border-primary">
+					<Badge class="bg-highlight-pink text-white mb-md">Coming Soon</Badge>
+					<h2 class="text-2xl font-semibold mb-sm">Pro</h2>
+					<p class="text-sm opacity-90 mb-lg">
+						Advanced features for serious creators.
+					</p>
+					<div class="mb-lg">
+						<span class="text-3xl font-bold">$9.99</span>
+						<span class="text-sm opacity-75">/month</span>
+					</div>
+					<Button href="#" variant="secondary" class="opacity-50 cursor-not-allowed">Coming Soon</Button>
+					<div class="mt-lg space-y-sm">
+						<p class="text-sm">✓ Everything in Free</p>
+						<p class="text-sm">✓ Cloud sync across devices</p>
+						<p class="text-sm">✓ AI script generation</p>
+						<p class="text-sm">✓ Speaker notes & cues</p>
+						<p class="text-sm">✓ Remote control support</p>
+						<p class="text-sm">✓ Advanced export</p>
+						<p class="text-sm">✓ Priority support</p>
+					</div>
+				</Card>
+			</div>
+		</div>
+	</section>
+
+	<!-- FAQ -->
+	<section class="bg-canvas py-5xl px-lg">
+		<div class="max-w-3xl mx-auto">
+			<h2 class="text-3xl font-semibold text-ink mb-4xl text-center">Questions?</h2>
+			<div class="space-y-lg">
+				<div>
+					<h3 class="font-semibold text-ink mb-md">Is Tele Prompter really free?</h3>
+					<p class="text-body">
+						Yes, forever. The core teleprompter functionality will always be free. We believe creators shouldn't have to pay to deliver great takes.
+					</p>
+				</div>
+				<div>
+					<h3 class="font-semibold text-ink mb-md">Will there be ads?</h3>
+					<p class="text-body">
+						No ads on the free tier. We're funded by Pro subscriptions and staying lean on infrastructure costs.
+					</p>
+				</div>
+				<div>
+					<h3 class="font-semibold text-ink mb-md">Do I need to sign up or create an account?</h3>
+					<p class="text-body">
+						Nope. Tele Prompter saves everything to your browser's local storage. Zero friction, zero tracking, zero emails.
+					</p>
+				</div>
+				<div>
+					<h3 class="font-semibold text-ink mb-md">What's coming in Pro?</h3>
+					<p class="text-body">
+						We're working on cloud sync, AI-powered script generation, speaker notes, remote controls, and advanced export options. Pro is coming soon.
+					</p>
+				</div>
+				<div>
+					<h3 class="font-semibold text-ink mb-md">Is my script data private?</h3>
+					<p class="text-body">
+						Absolutely. Your scripts are stored locally on your device. We never see them, and they never leave your browser unless you explicitly upload them (which is coming in Pro).
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.max-w-3xl {
+		max-width: 48rem;
+	}
+
+	.max-w-6xl {
+		max-width: 72rem;
+	}
+
+	.grid-cols-2 {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+
+	@media (max-width: 768px) {
+		.grid-cols-2 {
+			grid-template-columns: 1fr;
+		}
+
+		.text-5xl {
+			font-size: 2.25rem;
+		}
+
+		.text-3xl {
+			font-size: 1.5rem;
+		}
+	}
+</style>

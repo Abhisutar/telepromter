@@ -1,0 +1,202 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+
+const title = 'Features - Tele Prompter';
+const description = 'Discover the features that make Tele Prompter the best free teleprompter: script editor, smooth scrolling, mirror mode, keyboard shortcuts, and more.';
+---
+
+<Layout title={title} description={description}>
+	<section class="bg-canvas py-5xl px-lg pt-5xl">
+		<div class="max-w-4xl mx-auto">
+			<h1 class="text-5xl font-semibold text-ink mb-lg">Features.</h1>
+			<p class="text-xl text-body">Everything a creator needs to deliver perfect takes.</p>
+		</div>
+	</section>
+
+	<!-- Feature Highlights -->
+	<section class="bg-canvas-soft py-5xl px-lg">
+		<div class="max-w-6xl mx-auto">
+			<div class="space-y-5xl">
+				<!-- Feature 1: Editor -->
+				<div class="grid grid-cols-2 gap-4xl items-center">
+					<div>
+						<h2 class="text-3xl font-semibold text-ink mb-lg">Built-in Script Editor</h2>
+						<p class="text-lg text-body mb-md">
+							Write, paste, and edit your script directly in the prompter. Your script is automatically saved to your device — no account or login required. Pick up where you left off, anytime.
+						</p>
+						<ul class="space-y-md text-body">
+							<li>✓ Autosave to localStorage</li>
+							<li>✓ No signup or account needed</li>
+							<li>✓ Instant persistence across sessions</li>
+						</ul>
+					</div>
+					<div class="bg-canvas rounded-lg p-lg border border-hairline">
+						<div class="bg-canvas-soft rounded h-48 flex items-center justify-center text-mute text-sm">
+							Script preview
+						</div>
+					</div>
+				</div>
+
+				<!-- Feature 2: Smooth Scrolling -->
+				<div class="grid grid-cols-2 gap-4xl items-center">
+					<div class="bg-canvas rounded-lg p-lg border border-hairline order-2">
+						<div class="bg-canvas-soft rounded h-48 flex items-center justify-center text-mute text-sm">
+							Scrolling demo
+						</div>
+					</div>
+					<div class="order-1">
+						<h2 class="text-3xl font-semibold text-ink mb-lg">Smooth, Precise Scrolling</h2>
+						<p class="text-lg text-body mb-md">
+							No more jittery scrolling. Our RAF-based engine delivers buttery-smooth performance with pixel-perfect speed control. Set your pace, hit play, and deliver.
+						</p>
+						<ul class="space-y-md text-body">
+							<li>✓ Speed control from 10–200 px/sec</li>
+							<li>✓ 3-2-1 countdown timer</li>
+							<li>✓ Pause, resume, and restart anytime</li>
+							<li>✓ Zero lag, responsive controls</li>
+						</ul>
+					</div>
+				</div>
+
+				<!-- Feature 3: Mirror Mode -->
+				<div class="grid grid-cols-2 gap-4xl items-center">
+					<div>
+						<h2 class="text-3xl font-semibold text-ink mb-lg">Professional Mirror Mode</h2>
+						<p class="text-lg text-body mb-md">
+							Built for physical teleprompter rigs. Independent horizontal and vertical mirroring — perfect for glass-mounted setups where you need the text reversed for the camera.
+						</p>
+						<ul class="space-y-md text-body">
+							<li>✓ Horizontal flip for glass rigs</li>
+							<li>✓ Vertical flip support</li>
+							<li>✓ Toggle with keyboard shortcut (M)</li>
+							<li>✓ Remembers your preference</li>
+						</ul>
+					</div>
+					<div class="bg-canvas rounded-lg p-lg border border-hairline">
+						<div class="bg-canvas-soft rounded h-48 flex items-center justify-center text-mute text-sm">
+							Mirror preview
+						</div>
+					</div>
+				</div>
+
+				<!-- Feature 4: Themes -->
+				<div class="grid grid-cols-2 gap-4xl items-center">
+					<div class="bg-canvas rounded-lg p-lg border border-hairline order-2">
+						<div class="space-y-sm">
+							<div class="bg-black text-white p-md rounded text-sm">Black on White</div>
+							<div class="bg-white text-black p-md rounded text-sm border border-hairline">White on Black</div>
+							<div class="bg-black text-yellow-300 p-md rounded text-sm">Yellow on Black</div>
+						</div>
+					</div>
+					<div class="order-1">
+						<h2 class="text-3xl font-semibold text-ink mb-lg">Customizable Themes</h2>
+						<p class="text-lg text-body mb-md">
+							Three professional presets (black-on-white, white-on-black, yellow-on-black) plus custom color picker for full control over readability in any lighting condition.
+						</p>
+						<ul class="space-y-md text-body">
+							<li>✓ Black-on-white (high contrast)</li>
+							<li>✓ White-on-black (low-light)</li>
+							<li>✓ Yellow-on-black (visibility)</li>
+							<li>✓ Custom color picker</li>
+						</ul>
+					</div>
+				</div>
+
+				<!-- Feature 5: Keyboard Shortcuts -->
+				<div class="grid grid-cols-2 gap-4xl items-center">
+					<div>
+						<h2 class="text-3xl font-semibold text-ink mb-lg">Full Keyboard Control</h2>
+						<p class="text-lg text-body mb-md">
+							Keep your hands free. Use keyboard shortcuts to control playback, adjust speed, toggle mirror mode, and go fullscreen — all without touching the mouse.
+						</p>
+						<ul class="space-y-md text-body font-mono text-sm">
+							<li><span class="font-semibold">Space</span> — Play / Pause</li>
+							<li><span class="font-semibold">↑ / ↓</span> — Increase / Decrease speed</li>
+							<li><span class="font-semibold">M</span> — Toggle mirror</li>
+							<li><span class="font-semibold">F</span> — Fullscreen</li>
+							<li><span class="font-semibold">Esc</span> — Exit fullscreen</li>
+						</ul>
+					</div>
+					<div class="bg-canvas rounded-lg p-lg border border-hairline">
+						<div class="bg-canvas-soft rounded h-48 flex items-center justify-center text-mute text-sm">
+							Keyboard layout
+						</div>
+					</div>
+				</div>
+
+				<!-- Feature 6: Read Time -->
+				<div class="grid grid-cols-2 gap-4xl items-center">
+					<div class="bg-canvas rounded-lg p-lg border border-hairline order-2">
+						<div class="bg-canvas-soft rounded h-48 flex items-center justify-center text-mute text-sm">
+							Duration calculator
+						</div>
+					</div>
+					<div class="order-1">
+						<h2 class="text-3xl font-semibold text-ink mb-lg">Instant Read Time</h2>
+						<p class="text-lg text-body mb-md">
+							Get an instant estimate of how long your script will take to deliver at your target speaking pace. Plan your shots, nail your timing.
+						</p>
+						<ul class="space-y-md text-body">
+							<li>✓ Live word count</li>
+							<li>✓ Customizable WPM (words per minute)</li>
+							<li>✓ Always visible duration</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA -->
+	<section class="bg-primary text-on-primary py-5xl px-lg">
+		<div class="max-w-4xl mx-auto text-center">
+			<h2 class="text-4xl font-semibold">Ready to deliver your best?</h2>
+			<Button href="/teleprompter" variant="secondary" class="mt-4xl">
+				Launch Teleprompter
+			</Button>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.max-w-4xl {
+		max-width: 56rem;
+	}
+
+	.max-w-6xl {
+		max-width: 72rem;
+	}
+
+	.grid-cols-2 {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+
+	@media (max-width: 768px) {
+		.grid-cols-2 {
+			grid-template-columns: 1fr;
+		}
+
+		.text-5xl {
+			font-size: 2.25rem;
+		}
+
+		.text-3xl {
+			font-size: 1.5rem;
+		}
+
+		.gap-4xl {
+			gap: 2rem;
+		}
+
+		.order-1 {
+			order: 1;
+		}
+
+		.order-2 {
+			order: 2;
+		}
+	}
+</style>

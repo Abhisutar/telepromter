@@ -1,11 +1,116 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+import Badge from '../components/Badge.astro';
+import Card from '../components/Card.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const title = 'Tele Prompter - Free Online Teleprompter';
+const description = 'The best free teleprompter with built-in script editor, smooth scrolling, mirror mode, and professional features.';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title={title} description={description}>
+	<!-- Hero Section -->
+	<section class="bg-canvas py-5xl px-lg pt-5xl">
+		<div class="max-w-4xl mx-auto text-center">
+			<Badge>Free & no sign-up required</Badge>
+			<h1 class="text-5xl font-semibold mt-lg leading-tight text-ink">
+				The teleprompter for creators.
+			</h1>
+			<p class="text-xl text-body mt-lg max-w-2xl mx-auto leading-relaxed">
+				Built-in script editor, smooth scrolling, mirror mode, and everything you need to deliver flawless takes. Zero friction, 100% free.
+			</p>
+			<div class="flex gap-md justify-center mt-4xl">
+				<Button href="/teleprompter" variant="primary">Launch Prompter</Button>
+				<Button href="/features" variant="secondary">Learn More</Button>
+			</div>
+		</div>
+	</section>
+
+	<!-- Features Section -->
+	<section class="bg-canvas-soft py-5xl px-lg">
+		<div class="max-w-6xl mx-auto">
+			<div class="text-center mb-5xl">
+				<h2 class="text-4xl font-semibold text-ink">
+					Built for creators.
+				</h2>
+				<p class="text-lg text-body mt-md">
+					Everything you need to nail your performance in one tool.
+				</p>
+			</div>
+			<div class="grid grid-cols-3 gap-lg">
+				<Card>
+					<h3 class="text-lg font-semibold text-ink mb-md">Script Editor</h3>
+					<p class="text-sm text-body">Write and edit your script directly in the prompter. Autosaves to your device — no login required.</p>
+				</Card>
+				<Card>
+					<h3 class="text-lg font-semibold text-ink mb-md">Smooth Scrolling</h3>
+					<p class="text-sm text-body">Precise speed control with adjustable scroll rate. Countdown timer to get you ready, then a perfect delivery.</p>
+				</Card>
+				<Card>
+					<h3 class="text-lg font-semibold text-ink mb-md">Mirror Mode</h3>
+					<p class="text-sm text-body">Horizontal and vertical mirroring for use with physical teleprompter glass. Perfect for rig setups.</p>
+				</Card>
+				<Card>
+					<h3 class="text-lg font-semibold text-ink mb-md">Custom Themes</h3>
+					<p class="text-sm text-body">Black-on-white, white-on-black, yellow-on-black, or pick your own colors. Full control over readability.</p>
+				</Card>
+				<Card>
+					<h3 class="text-lg font-semibold text-ink mb-md">Keyboard Shortcuts</h3>
+					<p class="text-sm text-body">Spacebar to play/pause, arrow keys to adjust speed, M for mirror, F for fullscreen. Keep your hands free.</p>
+				</Card>
+				<Card>
+					<h3 class="text-lg font-semibold text-ink mb-md">Read Time</h3>
+					<p class="text-sm text-body">Get an instant estimate of how long your script will take to deliver at your speaking pace.</p>
+				</Card>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA Section -->
+	<section class="bg-primary text-on-primary py-5xl px-lg">
+		<div class="max-w-4xl mx-auto text-center">
+			<h2 class="text-4xl font-semibold">
+				Ready to nail your next take?
+			</h2>
+			<p class="text-lg mt-md opacity-90">
+				No credit card, no account, no watermark. Just you and the prompter.
+			</p>
+			<Button href="/teleprompter" variant="secondary" class="mt-4xl">
+				Launch Prompter
+			</Button>
+		</div>
+	</section>
 </Layout>
+
+<style>
+	.max-w-4xl {
+		max-width: 56rem;
+	}
+
+	.max-w-6xl {
+		max-width: 72rem;
+	}
+
+	.grid-cols-3 {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	@media (max-width: 768px) {
+		.grid-cols-3 {
+			grid-template-columns: 1fr;
+		}
+
+		.text-5xl {
+			font-size: 2.25rem;
+		}
+
+		.text-4xl {
+			font-size: 1.875rem;
+		}
+
+		.gap-lg {
+			gap: 1.5rem;
+		}
+	}
+</style>

@@ -1,0 +1,14 @@
+---
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+const classes = ['inline-flex items-center rounded-full px-xs py-xxs bg-canvas-soft text-body text-xs', className]
+	.filter(Boolean)
+	.join(' ');
+---
+
+<span class={classes}>
+	<slot />
+</span>

@@ -1,0 +1,230 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { AstroBuiltinAttributes } from 'astro';
+
+const title = 'Teleprompter - Free Online Script Tool | Tele Prompter';
+const description = 'Free online teleprompter with built-in script editor, smooth scrolling, and professional features. Write, edit, and perform your script seamlessly.';
+---
+
+<Layout title={title} description={description}>
+	<div class="teleprompter-app pt-16">
+		<div class="flex h-[calc(100vh-4rem)]">
+			<!-- Editor Panel (Desktop) / Tab (Mobile) -->
+			<aside class="hidden md:flex md:w-96 bg-canvas border-r border-hairline flex-col p-lg overflow-hidden">
+				<h2 class="text-sm font-semibold text-ink mb-md">Script</h2>
+				<textarea
+					id="script-input"
+					class="flex-1 p-md bg-canvas-soft border border-hairline rounded-md text-sm font-mono resize-none focus:outline-none focus:ring-2 focus:ring-link"
+					placeholder="Paste or type your script here..."
+				></textarea>
+				<div class="mt-md text-xs text-body">
+					Estimated duration: <span id="duration" class="font-semibold">~0m</span>
+				</div>
+			</aside>
+
+			<!-- Scroll Container (Main) -->
+			<main class="flex-1 flex flex-col bg-canvas-soft">
+				<!-- Display Area -->
+				<div id="scroll-container" class="flex-1 overflow-y-auto p-4xl flex items-center justify-center">
+					<div id="text-content" class="text-center max-w-2xl text-4xl leading-relaxed font-sans text-ink"></div>
+				</div>
+
+				<!-- Countdown -->
+				<div id="countdown" class="text-center text-6xl font-bold text-primary mb-5xl"></div>
+
+				<!-- Control Tray (Desktop) -->
+				<div class="hidden md:flex bg-canvas border-t border-hairline p-lg gap-md items-center justify-between flex-wrap">
+					<!-- Playback Controls -->
+					<div class="flex gap-md">
+						<button id="play-btn" class="px-md py-sm bg-success text-on-primary rounded-sm font-medium text-sm hover:opacity-90 transition-opacity">
+							Play
+						</button>
+						<button id="pause-btn" class="hidden px-md py-sm bg-error text-on-primary rounded-sm font-medium text-sm hover:opacity-90 transition-opacity">
+							Pause
+						</button>
+						<button id="restart-btn" class="px-md py-sm bg-body text-on-primary rounded-sm font-medium text-sm hover:opacity-90 transition-opacity">
+							Restart
+						</button>
+					</div>
+
+					<!-- Speed Control -->
+					<div class="flex items-center gap-md">
+						<label class="text-sm text-body">Speed:</label>
+						<input
+							id="speed-slider"
+							type="range"
+							min="10"
+							max="200"
+							value="60"
+							class="w-32"
+						/>
+						<span class="text-sm text-body min-w-16">60 px/s</span>
+					</div>
+
+					<!-- Font Size Control -->
+					<div class="flex items-center gap-md">
+						<label class="text-sm text-body">Font:</label>
+						<input
+							id="font-size-slider"
+							type="range"
+							min="16"
+							max="72"
+							value="32"
+							class="w-32"
+						/>
+						<span class="text-sm text-body min-w-12">32px</span>
+					</div>
+
+					<!-- Words Per Line Control -->
+					<div class="flex items-center gap-md">
+						<label class="text-sm text-body">Words/Line:</label>
+						<input
+							id="words-per-line-slider"
+							type="range"
+							min="1"
+							max="20"
+							value="10"
+							class="w-32"
+						/>
+						<span class="text-sm text-body min-w-12">10</span>
+					</div>
+
+					<!-- Theme Selector -->
+					<div class="flex items-center gap-md">
+						<label for="theme-select" class="text-sm text-body">Theme:</label>
+						<select id="theme-select" class="px-sm py-xs bg-canvas border border-hairline rounded-sm text-sm">
+							<option value="black-white">Black on White</option>
+							<option value="white-black">White on Black</option>
+							<option value="yellow-black">Yellow on Black</option>
+						</select>
+					</div>
+
+					<!-- Mirror Buttons -->
+					<div class="flex gap-md">
+						<button id="mirror-h-btn" class="px-md py-sm bg-canvas border border-hairline rounded-sm text-sm hover:bg-canvas-soft transition-colors" title="Mirror Horizontally (M)">
+							Mirror H
+						</button>
+						<button id="mirror-v-btn" class="px-md py-sm bg-canvas border border-hairline rounded-sm text-sm hover:bg-canvas-soft transition-colors" title="Mirror Vertically">
+							Mirror V
+						</button>
+					</div>
+
+					<!-- Fullscreen Button -->
+					<button id="fullscreen-btn" class="px-md py-sm bg-primary text-on-primary rounded-sm font-medium text-sm hover:opacity-90 transition-opacity" title="Fullscreen (F)">
+						Fullscreen
+					</button>
+				</div>
+
+				<!-- Mobile Editor / Controls (Bottom Sheet Style) -->
+				<div class="md:hidden bg-canvas border-t border-hairline p-md">
+					<div class="mb-md">
+						<textarea
+							id="script-input-mobile"
+							class="w-full p-sm bg-canvas-soft border border-hairline rounded-md text-sm font-mono h-24 resize-none focus:outline-none focus:ring-2 focus:ring-link"
+							placeholder="Paste or type your script..."
+						></textarea>
+					</div>
+					<div class="flex gap-sm mb-md overflow-x-auto pb-sm">
+						<button id="play-btn-mobile" class="px-sm py-xs bg-success text-on-primary rounded-sm font-medium text-xs whitespace-nowrap">
+							Play
+						</button>
+						<button id="pause-btn-mobile" class="hidden px-sm py-xs bg-error text-on-primary rounded-sm font-medium text-xs whitespace-nowrap">
+							Pause
+						</button>
+						<button id="restart-btn-mobile" class="px-sm py-xs bg-body text-on-primary rounded-sm font-medium text-xs whitespace-nowrap">
+							Restart
+						</button>
+						<button id="mirror-h-btn-mobile" class="px-sm py-xs bg-canvas border border-hairline rounded-sm text-xs whitespace-nowrap">
+							Mirror H
+						</button>
+						<button id="fullscreen-btn-mobile" class="px-sm py-xs bg-primary text-on-primary rounded-sm font-medium text-xs whitespace-nowrap">
+							Fullscreen
+						</button>
+					</div>
+					<input id="speed-slider-mobile" type="range" min="10" max="200" value="60" class="w-full" />
+					<div class="text-xs text-body mt-sm">Speed: <span id="speed-display">60 px/s</span> | Words/Line: <span id="words-display">10</span></div>
+					<input id="words-per-line-slider-mobile" type="range" min="1" max="20" value="10" class="w-full mt-sm" />
+					<div class="text-xs text-body mt-sm">Duration: <span id="duration-mobile">~0m</span></div>
+				</div>
+			</main>
+		</div>
+	</div>
+
+	<script>
+		import { TelePrompter } from '../scripts/teleprompter';
+
+		// Initialize teleprompter when DOM is ready
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', () => {
+				new TelePrompter();
+			});
+		} else {
+			new TelePrompter();
+		}
+	</script>
+
+	<style is:global>
+		html,
+		body {
+			height: 100%;
+			overflow: hidden;
+		}
+
+		.teleprompter-app {
+			height: 100vh;
+			overflow: hidden;
+		}
+
+		#scroll-container {
+			background-color: #fff;
+			color: #000;
+			transition: background-color 0.2s, color 0.2s;
+		}
+
+		#text-content {
+			white-space: pre-wrap;
+			word-wrap: break-word;
+			user-select: none;
+		}
+
+		button {
+			display: inline-block;
+			cursor: pointer;
+			padding: 8px 16px;
+			font-size: 14px;
+			border: none;
+			border-radius: 4px;
+			transition: opacity 0.2s, background-color 0.2s;
+		}
+
+		button:hover {
+			opacity: 0.9;
+		}
+
+		.hidden {
+			display: none !important;
+		}
+
+		#pause-btn.hidden,
+		#pause-btn-mobile.hidden {
+			display: none !important;
+		}
+
+		button.active {
+			background-color: #0070f3;
+			color: #fff;
+		}
+
+		@media (max-width: 768px) {
+			.flex.h-\[calc\(100vh-4rem\)\] {
+				flex-direction: column;
+				height: auto;
+			}
+
+			#scroll-container {
+				height: 60vh;
+				min-height: 300px;
+			}
+		}
+	</style>
+</Layout>

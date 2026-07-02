@@ -1,0 +1,222 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+
+const title = 'Tele Prompter vs CuePrompter - Comparison';
+const description = 'Compare Tele Prompter and CuePrompter: feature comparison, speed, design, and why creators are switching.';
+---
+
+<Layout title={title} description={description}>
+	<section class="bg-canvas py-5xl px-lg pt-5xl">
+		<div class="max-w-4xl mx-auto">
+			<h1 class="text-5xl font-semibold text-ink mb-lg">We're better. Here's why.</h1>
+			<p class="text-xl text-body">A honest comparison of Tele Prompter and CuePrompter.</p>
+		</div>
+	</section>
+
+	<!-- Comparison Table -->
+	<section class="bg-canvas-soft py-5xl px-lg">
+		<div class="max-w-6xl mx-auto">
+			<div class="overflow-x-auto">
+				<table class="w-full text-left text-sm border-collapse">
+					<thead>
+						<tr class="border-b border-hairline">
+							<th class="py-md px-md font-semibold text-ink bg-canvas">Feature</th>
+							<th class="py-md px-md font-semibold text-ink bg-canvas text-center">Tele Prompter</th>
+							<th class="py-md px-md font-semibold text-body bg-canvas text-center">CuePrompter</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-hairline hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">Built-in Script Editor</td>
+							<td class="py-md px-md text-center">✓</td>
+							<td class="py-md px-md text-center">✗</td>
+						</tr>
+						<tr class="border-b border-hairline hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">Autosave to Device</td>
+							<td class="py-md px-md text-center">✓</td>
+							<td class="py-md px-md text-center">✗</td>
+						</tr>
+						<tr class="border-b border-hairline hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">Smooth RAF Scrolling</td>
+							<td class="py-md px-md text-center">✓</td>
+							<td class="py-md px-md text-center">✗ (jumpy)</td>
+						</tr>
+						<tr class="border-b border-hairline hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">Speed Control (10–200 px/s)</td>
+							<td class="py-md px-md text-center">✓</td>
+							<td class="py-md px-md text-center">✓ (limited)</td>
+						</tr>
+						<tr class="border-b border-hairline hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">Keyboard Shortcuts</td>
+							<td class="py-md px-md text-center">✓ (7+)</td>
+							<td class="py-md px-md text-center">✗</td>
+						</tr>
+						<tr class="border-b border-hairline hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">Mirror Mode (H & V)</td>
+							<td class="py-md px-md text-center">✓</td>
+							<td class="py-md px-md text-center">✓ (basic)</td>
+						</tr>
+						<tr class="border-b border-hairline hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">Custom Color Picker</td>
+							<td class="py-md px-md text-center">✓</td>
+							<td class="py-md px-md text-center">✗ (3 fixed themes)</td>
+						</tr>
+						<tr class="border-b border-hairline hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">Countdown Timer</td>
+							<td class="py-md px-md text-center">✓</td>
+							<td class="py-md px-md text-center">✗</td>
+						</tr>
+						<tr class="border-b border-hairline hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">Estimated Read Time</td>
+							<td class="py-md px-md text-center">✓</td>
+							<td class="py-md px-md text-center">✗</td>
+						</tr>
+						<tr class="border-b border-hairline hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">Modern UI/UX Design</td>
+							<td class="py-md px-md text-center">✓ (Vercel)</td>
+							<td class="py-md px-md text-center">✗ (dated)</td>
+						</tr>
+						<tr class="border-b border-hairline hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">No Watermark</td>
+							<td class="py-md px-md text-center">✓</td>
+							<td class="py-md px-md text-center">✓</td>
+						</tr>
+						<tr class="border-b border-hairline hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">No Signup Required</td>
+							<td class="py-md px-md text-center">✓</td>
+							<td class="py-md px-md text-center">✓</td>
+						</tr>
+						<tr class="border-b border-hairline hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">Frictionless on One Platform</td>
+							<td class="py-md px-md text-center">✓</td>
+							<td class="py-md px-md text-center">✗ (upsell to separate site)</td>
+						</tr>
+						<tr class="hover:bg-canvas">
+							<td class="py-md px-md text-ink font-medium">Cost</td>
+							<td class="py-md px-md text-center font-semibold text-success">Free forever</td>
+							<td class="py-md px-md text-center">Free (upsell to Pro)</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<!-- Key Differences -->
+	<section class="bg-canvas py-5xl px-lg">
+		<div class="max-w-4xl mx-auto">
+			<h2 class="text-3xl font-semibold text-ink mb-4xl">Why Tele Prompter wins.</h2>
+
+			<div class="space-y-4xl">
+				<!-- Difference 1 -->
+				<div>
+					<h3 class="text-xl font-semibold text-ink mb-md">Built-in Script Editor with Autosave</h3>
+					<p class="text-body mb-md">
+						<strong>CuePrompter:</strong> You paste your script in. It doesn't persist. Reload the page, and it's gone. Copy-paste again.
+					</p>
+					<p class="text-body">
+						<strong>Tele Prompter:</strong> Edit your script directly in the tool, and it autosaves to your device. Reload, close the tab, come back tomorrow — your script is there, waiting.
+					</p>
+				</div>
+
+				<!-- Difference 2 -->
+				<div>
+					<h3 class="text-xl font-semibold text-ink mb-md">Smooth, Responsive Scrolling</h3>
+					<p class="text-body mb-md">
+						<strong>CuePrompter:</strong> Uses setInterval, leading to visible jitter and uneven pacing. Feels janky.
+					</p>
+					<p class="text-body">
+						<strong>Tele Prompter:</strong> RAF-based scrolling engine with zero jank. Buttery smooth, pixel-perfect speed control, and responsive to changes mid-playback.
+					</p>
+				</div>
+
+				<!-- Difference 3 -->
+				<div>
+					<h3 class="text-xl font-semibold text-ink mb-md">Full Keyboard Control</h3>
+					<p class="text-body mb-md">
+						<strong>CuePrompter:</strong> Mouse-only controls. If you're recording, you need to interact with the UI between takes, breaking the flow.
+					</p>
+					<p class="text-body">
+						<strong>Tele Prompter:</strong> Spacebar to play/pause, arrow keys to adjust speed on the fly, M to toggle mirror, F for fullscreen. Hands-free operation.
+					</p>
+				</div>
+
+				<!-- Difference 4 -->
+				<div>
+					<h3 class="text-xl font-semibold text-ink mb-md">Professional Mirror Mode</h3>
+					<p class="text-body mb-md">
+						<strong>CuePrompter:</strong> Basic mirror — good enough for simple glass rigs.
+					</p>
+					<p class="text-body">
+						<strong>Tele Prompter:</strong> Independent horizontal and vertical flip. Toggle with a keyboard shortcut. Built for rigs where you need precise control.
+					</p>
+				</div>
+
+				<!-- Difference 5 -->
+				<div>
+					<h3 class="text-xl font-semibold text-ink mb-md">Unlimited Custom Themes</h3>
+					<p class="text-body mb-md">
+						<strong>CuePrompter:</strong> Three hardcoded themes. That's it. If none of them work in your lighting, too bad.
+					</p>
+					<p class="text-body">
+						<strong>Tele Prompter:</strong> Three presets plus a full color picker. Bright sunlight? Pick white text. Dark studio? Pick yellow. Total control.
+					</p>
+				</div>
+
+				<!-- Difference 6 -->
+				<div>
+					<h3 class="text-xl font-semibold text-ink mb-md">One Frictionless Platform</h3>
+					<p class="text-body mb-md">
+						<strong>CuePrompter:</strong> Free tool has limited features. Want more? You get redirected to a different site (teleprompter.com) to buy Pro. Friction.
+					</p>
+					<p class="text-body">
+						<strong>Tele Prompter:</strong> All core features are free and live on one domain. Pro features integrate seamlessly into the same tool, no friction, no redirects.
+					</p>
+				</div>
+
+				<!-- Difference 7 -->
+				<div>
+					<h3 class="text-xl font-semibold text-ink mb-md">Modern Design</h3>
+					<p class="text-body mb-md">
+						<strong>CuePrompter:</strong> Dated UI. Feels like it's from 2015.
+					</p>
+					<p class="text-body">
+						<strong>Tele Prompter:</strong> Built to the Vercel design language — stark black ink, minimal distraction, professional polish. The UI gets out of the way.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA -->
+	<section class="bg-primary text-on-primary py-5xl px-lg">
+		<div class="max-w-4xl mx-auto text-center">
+			<h2 class="text-4xl font-semibold">Ready to switch?</h2>
+			<p class="text-lg mt-md opacity-90">
+				Try Tele Prompter free. No account, no watermark, no friction.
+			</p>
+			<Button href="/teleprompter" variant="secondary" class="mt-4xl">
+				Launch Tele Prompter
+			</Button>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.max-w-4xl {
+		max-width: 56rem;
+	}
+
+	.max-w-6xl {
+		max-width: 72rem;
+	}
+
+	table {
+		border-spacing: 0;
+	}
+
+	tr:hover {
+		background-color: rgba(250, 250, 250, 0.5);
+	}
+</style>

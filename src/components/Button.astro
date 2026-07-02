@@ -1,0 +1,35 @@
+---
+interface Props {
+	href?: string;
+	variant?: 'primary' | 'secondary';
+	size?: 'sm' | 'lg';
+	class?: string;
+}
+
+const { href, variant = 'primary', size = 'lg', class: className } = Astro.props;
+
+const baseClasses = 'inline-flex items-center justify-center rounded-pill font-medium transition-opacity hover:opacity-90 no-underline';
+
+const variantClasses = {
+	primary: 'bg-primary text-on-primary',
+	secondary: 'bg-canvas text-ink border border-hairline',
+};
+
+const sizeClasses = {
+	sm: 'px-xs py-sm text-sm',
+	lg: 'px-sm py-md text-base',
+};
+
+const classes = [
+	baseClasses,
+	variantClasses[variant],
+	sizeClasses[size],
+	className,
+].filter(Boolean).join(' ');
+---
+
+{href ? (
+	<a href={href} class={classes}><slot /></a>
+) : (
+	<button class={classes}><slot /></button>
+)}
